@@ -1,4 +1,4 @@
-package main.java.com.exception;
+package com.exception;
 
 public class BookingException {
     

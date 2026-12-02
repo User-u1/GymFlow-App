@@ -1,5 +1,5 @@
-package main.java.com.util;
+package com.util;
 
 public class ValidationUtil {
-    
+
 }

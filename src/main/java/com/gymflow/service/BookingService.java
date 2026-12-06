@@ -1,4 +1,4 @@
-package com.service;
+package com.gymflow.service;
 
 public class BookingService {
 

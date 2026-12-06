@@ -1,0 +1,74 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.gymflow.controller.DashboardController"
+            prefWidth="1100"
+            prefHeight="700">
+
+    <left>
+        <VBox prefWidth="210" spacing="20"
+              style="-fx-background-color: #202B3C; -fx-padding: 25;">
+
+            <Label text="GYMFLOW"
+                   style="-fx-text-fill: white; -fx-font-size: 25px; -fx-font-weight: bold;"/>
+
+            <Button text="Dashboard" maxWidth="Infinity" onAction="#handleDashboard"/>
+            <Button text="Members" maxWidth="Infinity" onAction="#handleMembers"/>
+            <Button text="Trainers" maxWidth="Infinity"/>
+            <Button text="Fitness Classes" maxWidth="Infinity"/>
+            <Button text="Bookings" maxWidth="Infinity"/>
+            <Button text="Workouts" maxWidth="Infinity"/>
+            <Button text="Reports" maxWidth="Infinity"/>
+
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="25" style="-fx-padding: 30;">
+
+            <Label text="GymFlow Dashboard"
+                   style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+
+            <HBox spacing="20">
+
+                <VBox spacing="10" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: white; -fx-padding: 20;">
+                    <Label text="Total Members"/>
+                    <Label text="0"
+                           style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <VBox spacing="10" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: white; -fx-padding: 20;">
+                    <Label text="Upcoming Classes"/>
+                    <Label text="0"
+                           style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <VBox spacing="10" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: white; -fx-padding: 20;">
+                    <Label text="Active Bookings"/>
+                    <Label text="0"
+                           style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+                </VBox>
+
+            </HBox>
+
+            <Label text="Upcoming Fitness Classes"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+            <TableView prefHeight="250">
+                <columns>
+                    <TableColumn text="Class" prefWidth="180"/>
+                    <TableColumn text="Trainer" prefWidth="180"/>
+                    <TableColumn text="Date" prefWidth="150"/>
+                    <TableColumn text="Available Spaces" prefWidth="180"/>
+                </columns>
+            </TableView>
+
+        </VBox>
+    </center>
+
+</BorderPane>

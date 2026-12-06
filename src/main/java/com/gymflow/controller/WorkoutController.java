@@ -1,4 +1,4 @@
-package com.controller;
+package com.gymflow.controller;
 
 public class WorkoutController {
     

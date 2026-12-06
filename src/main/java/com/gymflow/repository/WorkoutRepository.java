@@ -1,4 +1,4 @@
-package com.repository;
+package com.gymflow.repository;
 
 public class WorkoutRepository {
     

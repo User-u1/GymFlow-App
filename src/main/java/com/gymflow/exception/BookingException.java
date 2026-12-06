@@ -1,4 +1,4 @@
-package com.exception;
+package com.gymflow.exception;
 
 public class BookingException {
     

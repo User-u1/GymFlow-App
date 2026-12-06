@@ -1,22 +1,21 @@
 package com;
 
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 public class Main extends Application {
 
     @Override
-    public void start(Stage stage) {
+    public void start(Stage stage) throws Exception {
 
-        Label message = new Label("GymFlow - JavaFX is working");
+        FXMLLoader loader = new FXMLLoader(
+                Main.class.getResource("/fxml/dashboard.fxml"));
 
-        StackPane root = new StackPane(message);
-        Scene scene = new Scene(root, 500, 300);
+        Scene scene = new Scene(loader.load());
 
-        stage.setTitle("GymFlow Test");
+        stage.setTitle("GymFlow - Gym Management System");
         stage.setScene(scene);
         stage.show();
     }

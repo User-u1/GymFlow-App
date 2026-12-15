@@ -1,0 +1,133 @@
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.gymflow.controller.FitnessClassController">
+
+    <top>
+        <VBox spacing="8" style="-fx-padding: 25 30 15 30;">
+
+            <Button text="Back to Dashboard"
+                    onAction="#handleDashboard"
+                    maxWidth="180"/>
+
+            <Label text="Fitness Class Management"
+                   style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+
+            <Label text="Schedule classes and assign trainers"
+                   style="-fx-font-size: 14px; -fx-text-fill: #707B8C;"/>
+
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="15" style="-fx-padding: 15 30 30 30;">
+
+            <HBox spacing="10">
+
+                <TextField fx:id="txtClassId"
+                           promptText="Class ID"
+                           prefWidth="85"/>
+
+                <TextField fx:id="txtClassName"
+                           promptText="Class Name"
+                           HBox.hgrow="ALWAYS"/>
+
+                <ComboBox fx:id="cmbTrainer"
+                          promptText="Select Trainer"
+                          prefWidth="180"/>
+
+                <TextField fx:id="txtDate"
+                           promptText="Date (YYYY-MM-DD)"
+                           prefWidth="150"/>
+
+                <TextField fx:id="txtTime"
+                           promptText="Time (HH:MM)"
+                           prefWidth="110"/>
+
+                <TextField fx:id="txtCapacity"
+                           promptText="Capacity"
+                           prefWidth="90"/>
+
+            </HBox>
+
+            <TextField fx:id="txtDescription"
+                       promptText="Class description"/>
+
+            <HBox spacing="10">
+
+                <Button text="Add Class"
+                        onAction="#handleAddClass"/>
+
+                <Button text="Update Class"
+                        onAction="#handleUpdateClass"/>
+
+                <Button text="Delete Class"
+                        onAction="#handleDeleteClass"/>
+
+                <Button text="Clear"
+                        onAction="#handleClearFields"/>
+
+            </HBox>
+
+            <Separator/>
+
+            <HBox spacing="10">
+
+                <TextField fx:id="txtSearch"
+                           promptText="Search classes by name"
+                           HBox.hgrow="ALWAYS"/>
+
+                <Button text="Search"
+                        onAction="#handleSearch"/>
+
+                <Button text="Show All"
+                        onAction="#handleShowAll"/>
+
+            </HBox>
+
+            <TableView fx:id="tableClasses"
+                       VBox.vgrow="ALWAYS">
+
+                <columns>
+
+                    <TableColumn fx:id="colClassId"
+                                 text="Class ID"
+                                 prefWidth="80"/>
+
+                    <TableColumn fx:id="colClassName"
+                                 text="Class Name"
+                                 prefWidth="160"/>
+
+                    <TableColumn fx:id="colTrainerId"
+                                 text="Trainer ID"
+                                 prefWidth="100"/>
+
+                    <TableColumn fx:id="colDate"
+                                 text="Date"
+                                 prefWidth="120"/>
+
+                    <TableColumn fx:id="colTime"
+                                 text="Time"
+                                 prefWidth="100"/>
+
+                    <TableColumn fx:id="colCapacity"
+                                 text="Capacity"
+                                 prefWidth="100"/>
+
+                </columns>
+
+            </TableView>
+
+        </VBox>
+    </center>
+
+</BorderPane>

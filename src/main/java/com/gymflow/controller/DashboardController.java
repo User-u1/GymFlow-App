@@ -6,38 +6,70 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.scene.Node;
 import javafx.event.ActionEvent;
+import javafx.scene.control.Alert;
 
 import java.io.IOException;
 
 public class DashboardController {
 
-    @FXML
-    private void handleMembers(ActionEvent event) throws IOException {
+        @FXML
+        private void handleMembers(ActionEvent event) throws IOException {
 
-        FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/fxml/members.fxml"));
+                FXMLLoader loader = new FXMLLoader(
+                                getClass().getResource("/fxml/members.fxml"));
 
-        Scene scene = new Scene(loader.load());
+                Scene scene = new Scene(loader.load());
 
-        Stage stage = (Stage) ((Node) event.getSource())
-                .getScene().getWindow();
+                Stage stage = (Stage) ((Node) event.getSource())
+                                .getScene().getWindow();
 
-        stage.setScene(scene);
-        stage.show();
-    }
+                stage.setScene(scene);
+                stage.show();
+        }
 
-    @FXML
-    private void handleDashboard(ActionEvent event) throws IOException {
+        @FXML
+        private void handleDashboard(ActionEvent event) throws IOException {
 
-        FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/fxml/dashboard.fxml"));
+                FXMLLoader loader = new FXMLLoader(
+                                getClass().getResource("/fxml/dashboard.fxml"));
 
-        Scene scene = new Scene(loader.load());
+                Scene scene = new Scene(loader.load());
 
-        Stage stage = (Stage) ((Node) event.getSource())
-                .getScene().getWindow();
+                Stage stage = (Stage) ((Node) event.getSource())
+                                .getScene().getWindow();
 
-        stage.setScene(scene);
-        stage.show();
-    }
+                stage.setScene(scene);
+                stage.show();
+        }
+
+        @FXML
+        private void handleTrainers(javafx.event.ActionEvent event) throws java.io.IOException {
+
+                javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
+                                getClass().getResource("/fxml/trainers.fxml"));
+
+                javafx.scene.Scene scene = new javafx.scene.Scene(loader.load());
+
+                javafx.stage.Stage stage = (javafx.stage.Stage) ((javafx.scene.Node) event.getSource()).getScene()
+                                .getWindow();
+
+                stage.setScene(scene);
+                stage.show();
+        }
+
+        @FXML
+        private void handleClasses(javafx.event.ActionEvent event) throws java.io.IOException {
+
+                javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
+                                getClass().getResource("/fxml/classes.fxml"));
+
+                javafx.scene.Scene scene = new javafx.scene.Scene(loader.load());
+
+                javafx.stage.Stage stage = (javafx.stage.Stage) ((javafx.scene.Node) event.getSource()).getScene()
+                                .getWindow();
+
+                stage.setScene(scene);
+                stage.show();
+        }
+
 }

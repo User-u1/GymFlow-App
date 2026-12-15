@@ -9,7 +9,7 @@
 
     <top>
         <VBox spacing="8" style="-fx-padding: 25 30 15 30;">
-            <Button text="← Back to Dashboard" onAction="#handleDashboard" maxWidth="180"/>
+            <Button text="Back to Dashboard" onAction="#handleDashboard" maxWidth="180"/>
             <Label text="Member Management" style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
             <Label text="Manage your gym members and their memberships" style="-fx-font-size: 14px; -fx-text-fill: #707B8C;"/>
         </VBox>

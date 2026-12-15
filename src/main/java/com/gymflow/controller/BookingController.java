@@ -1,5 +1,207 @@
 package com.gymflow.controller;
 
+import com.gymflow.model.Booking;
+import com.gymflow.model.Member;
+import com.gymflow.model.FitnessClass;
+import com.gymflow.repository.MemberRepository;
+import com.gymflow.repository.FitnessClassRepository;
+import com.gymflow.service.BookingService;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
+import java.io.IOException;
+import java.time.LocalDate;
+
 public class BookingController {
-    
+
+    @FXML
+    private TextField txtBookingId;
+
+    @FXML
+    private TextField txtBookingDate;
+
+    @FXML
+    private TextField txtSearch;
+
+    @FXML
+    private ComboBox<Member> cmbMember;
+
+    @FXML
+    private ComboBox<FitnessClass> cmbClass;
+
+    @FXML
+    private TableView<Booking> bookingTable;
+
+    @FXML
+    private TableColumn<Booking, Integer> colBookingId;
+
+    @FXML
+    private TableColumn<Booking, Integer> colMemberId;
+
+    @FXML
+    private TableColumn<Booking, Integer> colClassId;
+
+    @FXML
+    private TableColumn<Booking, String> colBookingDate;
+
+    private BookingService bookingService;
+    private ObservableList<Booking> bookingList;
+
+    @FXML
+    public void initialize() {
+        bookingService = new BookingService();
+        bookingList = FXCollections.observableArrayList();
+
+        colBookingId.setCellValueFactory(new PropertyValueFactory<>("bookingId"));
+        colMemberId.setCellValueFactory(new PropertyValueFactory<>("memberId"));
+        colClassId.setCellValueFactory(new PropertyValueFactory<>("classId"));
+        colBookingDate.setCellValueFactory(new PropertyValueFactory<>("bookingDate"));
+
+        loadMembers();
+        loadClasses();
+        loadBookings();
+    }
+
+    private void loadMembers() {
+        MemberRepository memberRepository = new MemberRepository();
+        cmbMember.setItems(
+                FXCollections.observableArrayList(memberRepository.getAllMembers()));
+    }
+
+    private void loadClasses() {
+        FitnessClassRepository classRepository = new FitnessClassRepository();
+        cmbClass.setItems(
+                FXCollections.observableArrayList(classRepository.getAllClasses()));
+    }
+
+    private void loadBookings() {
+        bookingList.setAll(bookingService.getAllBookings());
+        bookingTable.setItems(bookingList);
+    }
+
+    @FXML
+    private void handleAddBooking() {
+        try {
+            if (txtBookingId.getText().trim().isEmpty()
+                    || cmbMember.getValue() == null
+                    || cmbClass.getValue() == null) {
+                showAlert(Alert.AlertType.ERROR, "Please complete all booking fields.");
+                return;
+            }
+
+            int bookingId = Integer.parseInt(txtBookingId.getText().trim());
+
+            Booking booking = new Booking(
+                    bookingId,
+                    cmbMember.getValue().getMemberId(),
+                    cmbClass.getValue().getClassId(),
+                    txtBookingDate.getText().trim().isEmpty()
+                            ? LocalDate.now().toString()
+                            : txtBookingDate.getText().trim());
+
+            bookingService.addBooking(booking);
+            loadBookings();
+            clearFields();
+
+            showAlert(Alert.AlertType.INFORMATION, "Booking added successfully.");
+
+        } catch (NumberFormatException e) {
+            showAlert(Alert.AlertType.ERROR, "Booking ID must be a number.");
+        } catch (IllegalArgumentException e) {
+            showAlert(Alert.AlertType.ERROR, e.getMessage());
+        }
+    }
+
+    @FXML
+    private void handleDeleteBooking() {
+        Booking selectedBooking = bookingTable.getSelectionModel().getSelectedItem();
+
+        if (selectedBooking == null) {
+            showAlert(Alert.AlertType.ERROR, "Please select a booking to cancel.");
+            return;
+        }
+
+        try {
+            bookingService.deleteBooking(selectedBooking.getBookingId());
+            loadBookings();
+            clearFields();
+
+            showAlert(Alert.AlertType.INFORMATION, "Booking cancelled successfully.");
+
+        } catch (IllegalArgumentException e) {
+            showAlert(Alert.AlertType.ERROR, e.getMessage());
+        }
+    }
+
+    @FXML
+    private void handleClear() {
+        clearFields();
+    }
+
+    private void clearFields() {
+        txtBookingId.clear();
+        txtBookingDate.clear();
+        cmbMember.getSelectionModel().clearSelection();
+        cmbClass.getSelectionModel().clearSelection();
+        bookingTable.getSelectionModel().clearSelection();
+    }
+
+    @FXML
+    private void handleSearch() {
+        String searchText = txtSearch.getText().trim();
+
+        if (searchText.isEmpty()) {
+            loadBookings();
+            return;
+        }
+
+        ObservableList<Booking> filteredBookings = FXCollections.observableArrayList();
+
+        for (Booking booking : bookingService.getAllBookings()) {
+            if (String.valueOf(booking.getBookingId()).contains(searchText)
+                    || String.valueOf(booking.getMemberId()).contains(searchText)
+                    || String.valueOf(booking.getClassId()).contains(searchText)) {
+                filteredBookings.add(booking);
+            }
+        }
+
+        bookingTable.setItems(filteredBookings);
+    }
+
+    @FXML
+    private void handleShowAll() {
+        txtSearch.clear();
+        loadBookings();
+    }
+
+    @FXML
+    private void handleDashboard(ActionEvent event) throws IOException {
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/fxml/dashboard.fxml"));
+
+        Scene scene = new Scene(loader.load());
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    private void showAlert(Alert.AlertType type, String message) {
+        Alert alert = new Alert(type);
+        alert.setTitle("GymFlow");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
 }

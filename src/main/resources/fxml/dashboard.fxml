@@ -18,7 +18,7 @@
             <Button text="Members" maxWidth="Infinity" onAction="#handleMembers"/>
             <Button text="Trainers" maxWidth="Infinity" onAction="#handleTrainers"/>
             <Button text="Fitness Classes" maxWidth="Infinity" onAction="#handleClasses"/>
-            <Button text="Bookings" maxWidth="Infinity"/>
+            <Button text="Bookings" maxWidth="Infinity" onAction="#handleBookings"/>
             <Button text="Workouts" maxWidth="Infinity"/>
             <Button text="Reports" maxWidth="Infinity"/>
 

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.gymflow.controller.WorkoutController">
+
+    <top>
+        <VBox spacing="10" style="-fx-padding: 20;">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="Dashboard" onAction="#handleDashboard"/>
+                <Label text="Workout Management"
+                       style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+            </HBox>
+
+            <Separator/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="15" style="-fx-padding: 20;">
+
+            <GridPane hgap="10" vgap="10">
+
+                <Label text="Workout ID:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtWorkoutId" promptText="Workout ID"
+                           GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Member:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <ComboBox fx:id="cmbMember" promptText="Select member"
+                          GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Date:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="txtDate" promptText="DD/MM/YYYY"
+                           GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <Label text="Duration (minutes):" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <TextField fx:id="txtDuration" promptText="Duration"
+                           GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                <Label text="Workout Type:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <ComboBox fx:id="cmbWorkoutType" promptText="Select workout type"
+                          GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                <Label text="Exercise Name:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                <TextField fx:id="txtExerciseName" promptText="e.g. Bench Press"
+                           GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+                <Label text="Sets:" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                <TextField fx:id="txtSets" promptText="Number of sets"
+                           GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+                <Label text="Repetitions:" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+                <TextField fx:id="txtRepetitions" promptText="Number of repetitions"
+                           GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+
+                <Label text="Weight (kg):" GridPane.columnIndex="0" GridPane.rowIndex="8"/>
+                <TextField fx:id="txtWeight" promptText="Weight"
+                           GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+
+                <Label text="Activity Type:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtActivityType" promptText="e.g. Running"
+                           GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                <Label text="Distance (km):" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtDistance" promptText="Distance"
+                           GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+            </GridPane>
+
+            <HBox spacing="10">
+                <Button text="Add Workout" onAction="#handleAddWorkout"/>
+                <Button text="Update Workout" onAction="#handleUpdateWorkout"/>
+                <Button text="Delete Workout" onAction="#handleDeleteWorkout"/>
+                <Button text="Clear" onAction="#handleClearWorkout"/>
+            </HBox>
+
+            <Separator/>
+
+            <HBox spacing="10">
+                <TextField fx:id="txtSearch" promptText="Search workouts..."/>
+                <Button text="Search" onAction="#handleSearchWorkout"/>
+                <Button text="Show All" onAction="#handleShowAllWorkouts"/>
+            </HBox>
+
+            <TableView fx:id="workoutTable" onMouseClicked="#handleSelectWorkout"
+                       VBox.vgrow="ALWAYS">
+
+                <columns>
+                    <TableColumn fx:id="colWorkoutId" text="Workout ID" prefWidth="90"/>
+                    <TableColumn fx:id="colMemberId" text="Member ID" prefWidth="90"/>
+                    <TableColumn fx:id="colDate" text="Date" prefWidth="110"/>
+                    <TableColumn fx:id="colDuration" text="Duration" prefWidth="100"/>
+                    <TableColumn fx:id="colType" text="Type" prefWidth="100"/>
+                    <TableColumn fx:id="colDetails" text="Workout Details" prefWidth="300"/>
+                </columns>
+
+            </TableView>
+
+        </VBox>
+    </center>
+
+</BorderPane>

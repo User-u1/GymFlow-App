@@ -6,7 +6,6 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.scene.Node;
 import javafx.event.ActionEvent;
-import javafx.scene.control.Alert;
 
 import java.io.IOException;
 
@@ -77,6 +76,20 @@ public class DashboardController {
 
                 FXMLLoader loader = new FXMLLoader(
                                 getClass().getResource("/fxml/bookings.fxml"));
+
+                Scene scene = new Scene(loader.load());
+
+                Stage stage = (Stage) ((Node) event.getSource())
+                                .getScene().getWindow();
+
+                stage.setScene(scene);
+                stage.show();
+        }
+
+        @FXML
+        private void handleWorkouts(ActionEvent event) throws IOException {
+                FXMLLoader loader = new FXMLLoader(
+                                getClass().getResource("/fxml/workouts.fxml"));
 
                 Scene scene = new Scene(loader.load());
 

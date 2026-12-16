@@ -15,7 +15,6 @@ import javafx.stage.Stage;
 import javafx.event.ActionEvent;
 import java.io.IOException;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class FitnessClassController {

@@ -31,7 +31,6 @@ public class TrainerRepository {
     public Trainer findTrainerById(int trainerId) {
 
         for (Trainer trainer : trainers) {
-
             if (trainer.getTrainerId() == trainerId) {
                 return trainer;
             }
@@ -53,18 +52,27 @@ public class TrainerRepository {
     }
 
     public void deleteTrainer(int trainerId) {
-        trainers.removeIf(trainer -> trainer.getTrainerId() == trainerId);
-        saveTrainers();
+
+        for (int i = 0; i < trainers.size(); i++) {
+
+            if (trainers.get(i).getTrainerId() == trainerId) {
+                trainers.remove(i);
+                saveTrainers();
+                return;
+            }
+        }
     }
 
     private void saveTrainers() {
 
         File file = new File(filePath);
+        File directory = file.getParentFile();
 
-        try {
-            file.getParentFile().mkdirs();
+        if (!directory.exists()) {
+            directory.mkdirs();
+        }
 
-            PrintWriter writer = new PrintWriter(new FileWriter(file));
+        try (PrintWriter writer = new PrintWriter(new FileWriter(file))) {
 
             for (Trainer trainer : trainers) {
 
@@ -77,7 +85,9 @@ public class TrainerRepository {
                                 trainer.getHireDate());
             }
 
-            writer.close();
+            if (writer.checkError()) {
+                throw new IOException("Could not write trainer data.");
+            }
 
         } catch (IOException e) {
             throw new RuntimeException("Could not save trainers.", e);
@@ -102,21 +112,27 @@ public class TrainerRepository {
 
                 if (details.length == 6) {
 
-                    int id = Integer.parseInt(details[0]);
+                    try {
 
-                    Trainer trainer = new Trainer(
-                            id,
-                            details[1],
-                            details[2],
-                            details[3],
-                            details[4],
-                            details[5]);
+                        int id = Integer.parseInt(details[0]);
 
-                    trainers.add(trainer);
+                        Trainer trainer = new Trainer(
+                                id,
+                                details[1],
+                                details[2],
+                                details[3],
+                                details[4],
+                                details[5]);
+
+                        trainers.add(trainer);
+
+                    } catch (NumberFormatException e) {
+                        System.out.println("Skipping invalid trainer record: " + line);
+                    }
                 }
             }
 
-        } catch (IOException | NumberFormatException e) {
+        } catch (IOException e) {
             throw new RuntimeException("Could not load trainers.", e);
         }
     }

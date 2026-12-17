@@ -36,21 +36,24 @@
                 <VBox spacing="10" HBox.hgrow="ALWAYS"
                       style="-fx-background-color: white; -fx-padding: 20;">
                     <Label text="Total Members"/>
-                    <Label text="0"
+                    <Label fx:id="lblTotalMembers"
+                           text="0"
                            style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
                 </VBox>
 
                 <VBox spacing="10" HBox.hgrow="ALWAYS"
                       style="-fx-background-color: white; -fx-padding: 20;">
                     <Label text="Upcoming Classes"/>
-                    <Label text="0"
+                    <Label fx:id="lblUpcomingClasses"
+                           text="0"
                            style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
                 </VBox>
 
                 <VBox spacing="10" HBox.hgrow="ALWAYS"
                       style="-fx-background-color: white; -fx-padding: 20;">
                     <Label text="Active Bookings"/>
-                    <Label text="0"
+                    <Label fx:id="lblActiveBookings"
+                           text="0"
                            style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
                 </VBox>
 
@@ -59,12 +62,25 @@
             <Label text="Upcoming Fitness Classes"
                    style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
 
-            <TableView prefHeight="250">
+            <TableView fx:id="tableUpcomingClasses" prefHeight="250">
                 <columns>
-                    <TableColumn text="Class" prefWidth="180"/>
-                    <TableColumn text="Trainer" prefWidth="180"/>
-                    <TableColumn text="Date" prefWidth="150"/>
-                    <TableColumn text="Available Spaces" prefWidth="180"/>
+
+                    <TableColumn fx:id="colClass"
+                                 text="Class"
+                                 prefWidth="180"/>
+
+                    <TableColumn fx:id="colTrainer"
+                                 text="Trainer"
+                                 prefWidth="180"/>
+
+                    <TableColumn fx:id="colDate"
+                                 text="Date"
+                                 prefWidth="150"/>
+
+                    <TableColumn fx:id="colAvailableSpaces"
+                                 text="Available Spaces"
+                                 prefWidth="180"/>
+
                 </columns>
             </TableView>
 

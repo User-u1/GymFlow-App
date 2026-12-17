@@ -49,18 +49,25 @@ public class MemberRepository {
     }
 
     public void deleteMember(int memberId) {
-        members.removeIf(member -> member.getMemberId() == memberId);
-        saveMembers();
+        for (int i = 0; i < members.size(); i++) {
+            if (members.get(i).getMemberId() == memberId) {
+                members.remove(i);
+                saveMembers();
+                return;
+            }
+        }
     }
 
     private void saveMembers() {
 
         File file = new File(filePath);
+        File directory = file.getParentFile();
 
-        try {
-            file.getParentFile().mkdirs();
+        if (!directory.exists()) {
+            directory.mkdirs();
+        }
 
-            PrintWriter writer = new PrintWriter(new FileWriter(file));
+        try (PrintWriter writer = new PrintWriter(new FileWriter(file))) {
 
             for (Member member : members) {
                 writer.println(
@@ -72,7 +79,9 @@ public class MemberRepository {
                                 member.getJoinDate());
             }
 
-            writer.close();
+            if (writer.checkError()) {
+                throw new IOException("Could not write member data.");
+            }
 
         } catch (IOException e) {
             throw new RuntimeException("Could not save members.", e);
@@ -97,21 +106,26 @@ public class MemberRepository {
 
                 if (details.length == 6) {
 
-                    int id = Integer.parseInt(details[0]);
+                    try {
+                        int id = Integer.parseInt(details[0]);
 
-                    Member member = new Member(
-                            id,
-                            details[1],
-                            details[2],
-                            details[3],
-                            details[4],
-                            details[5]);
+                        Member member = new Member(
+                                id,
+                                details[1],
+                                details[2],
+                                details[3],
+                                details[4],
+                                details[5]);
 
-                    members.add(member);
+                        members.add(member);
+
+                    } catch (NumberFormatException e) {
+                        System.out.println("Skipping invalid member record: " + line);
+                    }
                 }
             }
 
-        } catch (IOException | NumberFormatException e) {
+        } catch (IOException e) {
             throw new RuntimeException("Could not load members.", e);
         }
     }

@@ -6,6 +6,7 @@ import com.gymflow.model.FitnessClass;
 import com.gymflow.repository.BookingRepository;
 import com.gymflow.repository.MemberRepository;
 import com.gymflow.repository.FitnessClassRepository;
+import com.gymflow.util.ValidationUtil;
 import java.util.ArrayList;
 
 public class BookingService {
@@ -26,15 +27,20 @@ public class BookingService {
 
     public void addBooking(Booking booking) {
 
+        if (booking == null) {
+            throw new IllegalArgumentException("Booking cannot be empty.");
+        }
+
         if (booking.getBookingId() <= 0) {
             throw new IllegalArgumentException("Booking ID must be greater than zero.");
         }
 
-        if (booking.getBookingDate() == null || booking.getBookingDate().trim().isEmpty()) {
+        if (ValidationUtil.isEmpty(booking.getBookingDate())) {
             throw new IllegalArgumentException("Booking date is required.");
         }
 
         for (Booking existingBooking : bookingRepository.getAllBookings()) {
+
             if (existingBooking.getBookingId() == booking.getBookingId()) {
                 throw new IllegalArgumentException("Booking ID already exists.");
             }

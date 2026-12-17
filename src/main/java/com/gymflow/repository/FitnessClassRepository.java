@@ -31,7 +31,6 @@ public class FitnessClassRepository {
     public FitnessClass findClassById(int classId) {
 
         for (FitnessClass fitnessClass : classes) {
-
             if (fitnessClass.getClassId() == classId) {
                 return fitnessClass;
             }
@@ -53,18 +52,27 @@ public class FitnessClassRepository {
     }
 
     public void deleteClass(int classId) {
-        classes.removeIf(fitnessClass -> fitnessClass.getClassId() == classId);
-        saveClasses();
+
+        for (int i = 0; i < classes.size(); i++) {
+
+            if (classes.get(i).getClassId() == classId) {
+                classes.remove(i);
+                saveClasses();
+                return;
+            }
+        }
     }
 
     private void saveClasses() {
 
         File file = new File(filePath);
+        File directory = file.getParentFile();
 
-        try {
-            file.getParentFile().mkdirs();
+        if (!directory.exists()) {
+            directory.mkdirs();
+        }
 
-            PrintWriter writer = new PrintWriter(new FileWriter(file));
+        try (PrintWriter writer = new PrintWriter(new FileWriter(file))) {
 
             for (FitnessClass fitnessClass : classes) {
 
@@ -78,10 +86,12 @@ public class FitnessClassRepository {
                                 fitnessClass.getDescription());
             }
 
-            writer.close();
+            if (writer.checkError()) {
+                throw new IOException("Could not write fitness class data.");
+            }
 
         } catch (IOException e) {
-            throw new RuntimeException("Could not save classes.", e);
+            throw new RuntimeException("Could not save fitness classes.", e);
         }
     }
 
@@ -103,21 +113,27 @@ public class FitnessClassRepository {
 
                 if (details.length == 7) {
 
-                    FitnessClass fitnessClass = new FitnessClass(
-                            Integer.parseInt(details[0]),
-                            details[1],
-                            Integer.parseInt(details[2]),
-                            details[3],
-                            details[4],
-                            Integer.parseInt(details[5]),
-                            details[6]);
+                    try {
 
-                    classes.add(fitnessClass);
+                        FitnessClass fitnessClass = new FitnessClass(
+                                Integer.parseInt(details[0]),
+                                details[1],
+                                Integer.parseInt(details[2]),
+                                details[3],
+                                details[4],
+                                Integer.parseInt(details[5]),
+                                details[6]);
+
+                        classes.add(fitnessClass);
+
+                    } catch (NumberFormatException e) {
+                        System.out.println("Skipping invalid fitness class record: " + line);
+                    }
                 }
             }
 
-        } catch (IOException | NumberFormatException e) {
-            throw new RuntimeException("Could not load classes.", e);
+        } catch (IOException e) {
+            throw new RuntimeException("Could not load fitness classes.", e);
         }
     }
 }

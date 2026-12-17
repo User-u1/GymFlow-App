@@ -3,8 +3,11 @@ package com.gymflow.service;
 import com.gymflow.model.Workout;
 import com.gymflow.model.StrengthWorkout;
 import com.gymflow.model.CardioWorkout;
+import com.gymflow.model.Member;
 import com.gymflow.repository.WorkoutRepository;
 import com.gymflow.repository.MemberRepository;
+import com.gymflow.util.ValidationUtil;
+import java.util.ArrayList;
 
 public class WorkoutService {
 
@@ -16,52 +19,17 @@ public class WorkoutService {
         memberRepository = new MemberRepository();
     }
 
-    public java.util.ArrayList<Workout> getAllWorkouts() {
+    public ArrayList<Workout> getAllWorkouts() {
         return workoutRepository.getAllWorkouts();
     }
 
     public void addWorkout(Workout workout) throws Exception {
 
-        if (workout.getWorkoutId() <= 0) {
-            throw new Exception("Workout ID must be greater than zero.");
-        }
-
-        if (workout.getMemberId() <= 0 ||
-                !memberExists(workout.getMemberId())) {
-            throw new Exception("Please select a valid member.");
-        }
-
-        if (workout.getDate() == null || workout.getDate().trim().isEmpty()) {
-            throw new Exception("Please enter a workout date.");
-        }
-
-        if (workout.getDuration() <= 0) {
-            throw new Exception("Workout duration must be greater than zero.");
-        }
+        validateWorkout(workout);
 
         for (Workout existing : workoutRepository.getAllWorkouts()) {
             if (existing.getWorkoutId() == workout.getWorkoutId()) {
-                throw new Exception("Workout ID already exists.");
-            }
-        }
-
-        if (workout instanceof StrengthWorkout) {
-            StrengthWorkout strength = (StrengthWorkout) workout;
-
-            if (strength.getExerciseName().trim().isEmpty()
-                    || strength.getSets() <= 0
-                    || strength.getRepetitions() <= 0
-                    || strength.getWeight() < 0) {
-                throw new Exception("Please enter valid strength workout details.");
-            }
-        }
-
-        if (workout instanceof CardioWorkout) {
-            CardioWorkout cardio = (CardioWorkout) workout;
-
-            if (cardio.getActivityType().trim().isEmpty()
-                    || cardio.getDistance() < 0) {
-                throw new Exception("Please enter valid cardio workout details.");
+                throw new IllegalArgumentException("Workout ID already exists.");
             }
         }
 
@@ -69,6 +37,8 @@ public class WorkoutService {
     }
 
     public void updateWorkout(Workout workout) throws Exception {
+
+        validateWorkout(workout);
 
         boolean found = false;
 
@@ -80,19 +50,7 @@ public class WorkoutService {
         }
 
         if (!found) {
-            throw new Exception("Workout not found.");
-        }
-
-        if (!memberExists(workout.getMemberId())) {
-            throw new Exception("Please select a valid member.");
-        }
-
-        if (workout.getDate() == null || workout.getDate().trim().isEmpty()) {
-            throw new Exception("Please enter a workout date.");
-        }
-
-        if (workout.getDuration() <= 0) {
-            throw new Exception("Workout duration must be greater than zero.");
+            throw new IllegalArgumentException("Workout not found.");
         }
 
         workoutRepository.updateWorkout(workout);
@@ -110,14 +68,62 @@ public class WorkoutService {
         }
 
         if (!found) {
-            throw new Exception("Workout not found.");
+            throw new IllegalArgumentException("Workout not found.");
         }
 
         workoutRepository.deleteWorkout(workoutId);
     }
 
+    private void validateWorkout(Workout workout) {
+
+        if (workout == null) {
+            throw new IllegalArgumentException("Workout cannot be empty.");
+        }
+
+        if (workout.getWorkoutId() <= 0) {
+            throw new IllegalArgumentException("Workout ID must be greater than zero.");
+        }
+
+        if (!memberExists(workout.getMemberId())) {
+            throw new IllegalArgumentException("Please select a valid member.");
+        }
+
+        if (ValidationUtil.isEmpty(workout.getDate())) {
+            throw new IllegalArgumentException("Please enter a workout date.");
+        }
+
+        if (workout.getDuration() <= 0) {
+            throw new IllegalArgumentException("Workout duration must be greater than zero.");
+        }
+
+        if (workout instanceof StrengthWorkout) {
+
+            StrengthWorkout strength = (StrengthWorkout) workout;
+
+            if (ValidationUtil.isEmpty(strength.getExerciseName())
+                    || strength.getSets() <= 0
+                    || strength.getRepetitions() <= 0
+                    || strength.getWeight() < 0) {
+                throw new IllegalArgumentException("Please enter valid strength workout details.");
+            }
+
+        } else if (workout instanceof CardioWorkout) {
+
+            CardioWorkout cardio = (CardioWorkout) workout;
+
+            if (ValidationUtil.isEmpty(cardio.getActivityType())
+                    || cardio.getDistance() < 0) {
+                throw new IllegalArgumentException("Please enter valid cardio workout details.");
+            }
+
+        } else {
+            throw new IllegalArgumentException("Invalid workout type.");
+        }
+    }
+
     private boolean memberExists(int memberId) {
-        for (com.gymflow.model.Member member : memberRepository.getAllMembers()) {
+
+        for (Member member : memberRepository.getAllMembers()) {
             if (member.getMemberId() == memberId) {
                 return true;
             }

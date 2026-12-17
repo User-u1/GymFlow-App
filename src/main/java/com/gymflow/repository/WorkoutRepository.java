@@ -3,7 +3,6 @@ package com.gymflow.repository;
 import com.gymflow.model.Workout;
 import com.gymflow.model.StrengthWorkout;
 import com.gymflow.model.CardioWorkout;
-
 import java.io.*;
 import java.util.ArrayList;
 
@@ -47,11 +46,20 @@ public class WorkoutRepository {
     }
 
     private void saveWorkouts() {
-        try (PrintWriter writer = new PrintWriter(new FileWriter(filePath))) {
+
+        File file = new File(filePath);
+        File directory = file.getParentFile();
+
+        if (!directory.exists()) {
+            directory.mkdirs();
+        }
+
+        try (PrintWriter writer = new PrintWriter(new FileWriter(file))) {
 
             for (Workout workout : workouts) {
 
                 if (workout instanceof StrengthWorkout) {
+
                     StrengthWorkout strength = (StrengthWorkout) workout;
 
                     writer.println("STRENGTH|" + strength.getWorkoutId() + "|"
@@ -61,6 +69,7 @@ public class WorkoutRepository {
                             + "|" + strength.getWeight());
 
                 } else if (workout instanceof CardioWorkout) {
+
                     CardioWorkout cardio = (CardioWorkout) workout;
 
                     writer.println("CARDIO|" + cardio.getWorkoutId() + "|"
@@ -70,12 +79,17 @@ public class WorkoutRepository {
                 }
             }
 
+            if (writer.checkError()) {
+                throw new IOException("Could not write workout data.");
+            }
+
         } catch (IOException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Error saving workouts.", e);
         }
     }
 
     private void loadWorkouts() {
+
         File file = new File(filePath);
 
         if (!file.exists()) {
@@ -83,35 +97,45 @@ public class WorkoutRepository {
         }
 
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+
             String line;
 
             while ((line = reader.readLine()) != null) {
-                String[] parts = line.split("\\|");
 
-                if (parts[0].equals("STRENGTH")) {
-                    workouts.add(new StrengthWorkout(
-                            Integer.parseInt(parts[1]),
-                            Integer.parseInt(parts[2]),
-                            parts[3],
-                            Integer.parseInt(parts[4]),
-                            parts[5],
-                            Integer.parseInt(parts[6]),
-                            Integer.parseInt(parts[7]),
-                            Double.parseDouble(parts[8])));
+                String[] parts = line.split("\\|", -1);
 
-                } else if (parts[0].equals("CARDIO")) {
-                    workouts.add(new CardioWorkout(
-                            Integer.parseInt(parts[1]),
-                            Integer.parseInt(parts[2]),
-                            parts[3],
-                            Integer.parseInt(parts[4]),
-                            parts[5],
-                            Double.parseDouble(parts[6])));
+                try {
+
+                    if (parts.length == 9 && parts[0].equals("STRENGTH")) {
+
+                        workouts.add(new StrengthWorkout(
+                                Integer.parseInt(parts[1]),
+                                Integer.parseInt(parts[2]),
+                                parts[3],
+                                Integer.parseInt(parts[4]),
+                                parts[5],
+                                Integer.parseInt(parts[6]),
+                                Integer.parseInt(parts[7]),
+                                Double.parseDouble(parts[8])));
+
+                    } else if (parts.length == 7 && parts[0].equals("CARDIO")) {
+
+                        workouts.add(new CardioWorkout(
+                                Integer.parseInt(parts[1]),
+                                Integer.parseInt(parts[2]),
+                                parts[3],
+                                Integer.parseInt(parts[4]),
+                                parts[5],
+                                Double.parseDouble(parts[6])));
+                    }
+
+                } catch (NumberFormatException e) {
+                    System.out.println("Skipping invalid workout record: " + line);
                 }
             }
 
-        } catch (IOException | NumberFormatException e) {
-            e.printStackTrace();
+        } catch (IOException e) {
+            throw new RuntimeException("Error loading workouts.", e);
         }
     }
 }

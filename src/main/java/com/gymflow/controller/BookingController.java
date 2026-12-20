@@ -6,20 +6,17 @@ import com.gymflow.model.FitnessClass;
 import com.gymflow.repository.MemberRepository;
 import com.gymflow.repository.FitnessClassRepository;
 import com.gymflow.service.BookingService;
+import com.gymflow.util.NavigationUtil;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.stage.Stage;
 import java.io.IOException;
 import java.time.LocalDate;
 
@@ -187,14 +184,37 @@ public class BookingController {
 
     @FXML
     private void handleDashboard(ActionEvent event) throws IOException {
-        FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/fxml/dashboard.fxml"));
+        NavigationUtil.navigate(event, "/fxml/dashboard.fxml");
+    }
 
-        Scene scene = new Scene(loader.load());
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+    @FXML
+    private void handleMembers(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/members.fxml");
+    }
 
-        stage.setScene(scene);
-        stage.show();
+    @FXML
+    private void handleTrainers(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/trainers.fxml");
+    }
+
+    @FXML
+    private void handleClasses(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/classes.fxml");
+    }
+
+    @FXML
+    private void handleBookings(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/bookings.fxml");
+    }
+
+    @FXML
+    private void handleWorkouts(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/workouts.fxml");
+    }
+
+    @FXML
+    private void handleReports(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/reports.fxml");
     }
 
     private void showAlert(Alert.AlertType type, String message) {

@@ -1,131 +1,217 @@
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TableColumn?>
+<?xml version="1.0" encoding="UTF-8"?>
 
-<BorderPane xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.gymflow.controller.FitnessClassController">
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-    <top>
-        <VBox spacing="8" style="-fx-padding: 25 30 15 30;">
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.gymflow.controller.FitnessClassController"
+            prefWidth="1100"
+            prefHeight="700"
+            stylesheets="@../css/style.css">
 
-            <Button text="Back to Dashboard"
-                    onAction="#handleDashboard"
-                    maxWidth="180"/>
+    <left>
+        <VBox prefWidth="220" spacing="15" styleClass="sidebar">
 
-            <Label text="Fitness Class Management"
-                   style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+            <Label text="GYMFLOW" styleClass="brand"/>
+            <Label text="GYM MANAGEMENT" styleClass="page-subtitle"/>
 
-            <Label text="Schedule classes and assign trainers"
-                   style="-fx-font-size: 14px; -fx-text-fill: #707B8C;"/>
+            <Region prefHeight="15"/>
+
+            <Button text="Dashboard" maxWidth="Infinity"
+                    styleClass="nav-button"
+                    onAction="#handleDashboard"/>
+
+            <Button text="Members" maxWidth="Infinity"
+                    styleClass="nav-button"
+                    onAction="#handleMembers"/>
+
+            <Button text="Trainers" maxWidth="Infinity"
+                    styleClass="nav-button"
+                    onAction="#handleTrainers"/>
+
+            <Button text="Fitness Classes" maxWidth="Infinity"
+                    styleClass="nav-button, nav-button-active"
+                    disable="true"/>
+
+            <Button text="Bookings" maxWidth="Infinity"
+                    styleClass="nav-button"
+                    onAction="#handleBookings"/>
+
+            <Button text="Workouts" maxWidth="Infinity"
+                    styleClass="nav-button"
+                    onAction="#handleWorkouts"/>
+
+            <Button text="Reports" maxWidth="Infinity"
+                    styleClass="nav-button"
+                    onAction="#handleReports"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Label text="GYMFLOW  |  MANAGEMENT"
+                   styleClass="page-subtitle"/>
 
         </VBox>
-    </top>
+    </left>
 
     <center>
-        <VBox spacing="15" style="-fx-padding: 15 30 30 30;">
+        <VBox spacing="22" styleClass="dashboard-content">
 
-            <HBox spacing="10">
+            <VBox spacing="7">
+                <Label text="Fitness Class Management"
+                       styleClass="page-title"/>
 
-                <TextField fx:id="txtClassId"
-                           promptText="Class ID"
-                           prefWidth="85"/>
+                <Label text="Schedule fitness classes and assign trainers."
+                       styleClass="page-subtitle"/>
+            </VBox>
 
-                <TextField fx:id="txtClassName"
-                           promptText="Class Name"
-                           HBox.hgrow="ALWAYS"/>
+            <VBox spacing="16" styleClass="stat-card">
 
-                <ComboBox fx:id="cmbTrainer"
-                          promptText="Select Trainer"
-                          prefWidth="180"/>
+                <Label text="Fitness Class Details"
+                       styleClass="section-title"/>
 
-                <TextField fx:id="txtDate"
-                           promptText="Date (YYYY-MM-DD)"
-                           prefWidth="150"/>
+                <GridPane hgap="18" vgap="14">
 
-                <TextField fx:id="txtTime"
-                           promptText="Time (HH:MM)"
-                           prefWidth="110"/>
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="15"/>
+                        <ColumnConstraints percentWidth="35"/>
+                        <ColumnConstraints percentWidth="15"/>
+                        <ColumnConstraints percentWidth="35"/>
+                    </columnConstraints>
 
-                <TextField fx:id="txtCapacity"
-                           promptText="Capacity"
-                           prefWidth="90"/>
+                    <Label text="Class ID" styleClass="form-label"
+                           GridPane.columnIndex="0" GridPane.rowIndex="0"/>
 
-            </HBox>
+                    <TextField fx:id="txtClassId"
+                               promptText="Enter class ID"
+                               styleClass="dark-input"
+                               GridPane.columnIndex="1" GridPane.rowIndex="0"/>
 
-            <TextField fx:id="txtDescription"
-                       promptText="Class description"/>
+                    <Label text="Class Name" styleClass="form-label"
+                           GridPane.columnIndex="2" GridPane.rowIndex="0"/>
 
-            <HBox spacing="10">
+                    <TextField fx:id="txtClassName"
+                               promptText="Enter class name"
+                               styleClass="dark-input"
+                               GridPane.columnIndex="3" GridPane.rowIndex="0"/>
 
-                <Button text="Add Class"
-                        onAction="#handleAddClass"/>
+                    <Label text="Trainer" styleClass="form-label"
+                           GridPane.columnIndex="0" GridPane.rowIndex="1"/>
 
-                <Button text="Update Class"
-                        onAction="#handleUpdateClass"/>
+                    <ComboBox fx:id="cmbTrainer"
+                              promptText="Select trainer"
+                              maxWidth="Infinity"
+                              styleClass="dark-input"
+                              GridPane.columnIndex="1" GridPane.rowIndex="1"/>
 
-                <Button text="Delete Class"
-                        onAction="#handleDeleteClass"/>
+                    <Label text="Date" styleClass="form-label"
+                           GridPane.columnIndex="2" GridPane.rowIndex="1"/>
 
-                <Button text="Clear"
-                        onAction="#handleClearFields"/>
+                    <TextField fx:id="txtDate"
+                               promptText="YYYY-MM-DD"
+                               styleClass="dark-input"
+                               GridPane.columnIndex="3" GridPane.rowIndex="1"/>
 
-            </HBox>
+                    <Label text="Time" styleClass="form-label"
+                           GridPane.columnIndex="0" GridPane.rowIndex="2"/>
 
-            <Separator/>
+                    <TextField fx:id="txtTime"
+                               promptText="HH:MM"
+                               styleClass="dark-input"
+                               GridPane.columnIndex="1" GridPane.rowIndex="2"/>
 
-            <HBox spacing="10">
+                    <Label text="Capacity" styleClass="form-label"
+                           GridPane.columnIndex="2" GridPane.rowIndex="2"/>
 
-                <TextField fx:id="txtSearch"
-                           promptText="Search classes by name"
-                           HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="txtCapacity"
+                               promptText="Enter capacity"
+                               styleClass="dark-input"
+                               GridPane.columnIndex="3" GridPane.rowIndex="2"/>
 
-                <Button text="Search"
-                        onAction="#handleSearch"/>
+                    <Label text="Description" styleClass="form-label"
+                           GridPane.columnIndex="0" GridPane.rowIndex="3"/>
 
-                <Button text="Show All"
-                        onAction="#handleShowAll"/>
+                    <TextField fx:id="txtDescription"
+                               promptText="Enter class description"
+                               styleClass="dark-input"
+                               GridPane.columnIndex="1"
+                               GridPane.columnSpan="3"
+                               GridPane.rowIndex="3"/>
 
-            </HBox>
+                </GridPane>
 
-            <TableView fx:id="tableClasses"
-                       VBox.vgrow="ALWAYS">
+                <HBox spacing="10">
 
-                <columns>
+                    <Button text="Add Class"
+                            onAction="#handleAddClass"
+                            styleClass="primary-button"/>
 
-                    <TableColumn fx:id="colClassId"
-                                 text="Class ID"
-                                 prefWidth="80"/>
+                    <Button text="Update Class"
+                            onAction="#handleUpdateClass"
+                            styleClass="secondary-button"/>
 
-                    <TableColumn fx:id="colClassName"
-                                 text="Class Name"
-                                 prefWidth="160"/>
+                    <Button text="Delete Class"
+                            onAction="#handleDeleteClass"
+                            styleClass="danger-button"/>
 
-                    <TableColumn fx:id="colTrainerId"
-                                 text="Trainer ID"
-                                 prefWidth="100"/>
+                    <Button text="Clear Fields"
+                            onAction="#handleClearFields"
+                            styleClass="secondary-button"/>
 
-                    <TableColumn fx:id="colDate"
-                                 text="Date"
-                                 prefWidth="120"/>
+                </HBox>
 
-                    <TableColumn fx:id="colTime"
-                                 text="Time"
-                                 prefWidth="100"/>
+            </VBox>
 
-                    <TableColumn fx:id="colCapacity"
-                                 text="Capacity"
-                                 prefWidth="100"/>
+            <VBox spacing="15" styleClass="stat-card"
+                  VBox.vgrow="ALWAYS">
 
-                </columns>
+                <Label text="Scheduled Fitness Classes"
+                       styleClass="section-title"/>
 
-            </TableView>
+                <HBox spacing="10">
+
+                    <TextField fx:id="txtSearch"
+                               promptText="Search classes by name..."
+                               styleClass="dark-input"
+                               HBox.hgrow="ALWAYS"/>
+
+                    <Button text="Search"
+                            onAction="#handleSearch"
+                            styleClass="primary-button"/>
+
+                    <Button text="Show All"
+                            onAction="#handleShowAll"
+                            styleClass="secondary-button"/>
+
+                </HBox>
+
+                <TableView fx:id="tableClasses" VBox.vgrow="ALWAYS">
+
+                    <columns>
+
+                        <TableColumn fx:id="colClassId"
+                                     text="ID" prefWidth="65"/>
+
+                        <TableColumn fx:id="colClassName"
+                                     text="CLASS NAME" prefWidth="180"/>
+
+                        <TableColumn fx:id="colTrainerId"
+                                     text="TRAINER ID" prefWidth="110"/>
+
+                        <TableColumn fx:id="colDate"
+                                     text="DATE" prefWidth="130"/>
+
+                        <TableColumn fx:id="colTime"
+                                     text="TIME" prefWidth="110"/>
+
+                        <TableColumn fx:id="colCapacity"
+                                     text="CAPACITY" prefWidth="110"/>
+
+                    </columns>
+
+                </TableView>
+
+            </VBox>
 
         </VBox>
     </center>

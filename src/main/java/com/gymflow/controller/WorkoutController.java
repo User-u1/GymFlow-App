@@ -6,17 +6,13 @@ import com.gymflow.model.CardioWorkout;
 import com.gymflow.model.Member;
 import com.gymflow.repository.MemberRepository;
 import com.gymflow.service.WorkoutService;
+import com.gymflow.util.NavigationUtil;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.stage.Stage;
-
 import java.io.IOException;
 
 public class WorkoutController {
@@ -303,16 +299,37 @@ public class WorkoutController {
 
     @FXML
     private void handleDashboard(ActionEvent event) throws IOException {
-        FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/fxml/dashboard.fxml"));
+        NavigationUtil.navigate(event, "/fxml/dashboard.fxml");
+    }
 
-        Scene scene = new Scene(loader.load());
+    @FXML
+    private void handleMembers(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/members.fxml");
+    }
 
-        Stage stage = (Stage) ((Node) event.getSource())
-                .getScene().getWindow();
+    @FXML
+    private void handleTrainers(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/trainers.fxml");
+    }
 
-        stage.setScene(scene);
-        stage.show();
+    @FXML
+    private void handleClasses(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/classes.fxml");
+    }
+
+    @FXML
+    private void handleBookings(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/bookings.fxml");
+    }
+
+    @FXML
+    private void handleWorkouts(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/workouts.fxml");
+    }
+
+    @FXML
+    private void handleReports(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/reports.fxml");
     }
 
     private void showAlert(String title, String message) {

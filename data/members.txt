@@ -1,1 +1,2 @@
 1234|Nico|nico@gmail.com|3456346|Student|2026-12-15
+1345|Riccardo Cavallini|gay1@gmail.com|45376546|Annual|2026-12-20

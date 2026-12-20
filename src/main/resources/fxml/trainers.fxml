@@ -1,69 +1,197 @@
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TableColumn?>
+<?xml version="1.0" encoding="UTF-8"?>
 
-<BorderPane xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.gymflow.controller.TrainerController">
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-    <top>
-        <VBox spacing="8" style="-fx-padding: 25 30 15 30;">
-            <Button text="Back to Dashboard"
-                    onAction="#handleDashboard"
-                    maxWidth="180"/>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.gymflow.controller.TrainerController"
+            prefWidth="1100"
+            prefHeight="700"
+            stylesheets="@../css/style.css">
 
-            <Label text="Trainer Management"
-                   style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+    <left>
+        <VBox prefWidth="220" spacing="15" styleClass="sidebar">
 
-            <Label text="Manage your gym trainers and their specialisations"
-                   style="-fx-font-size: 14px; -fx-text-fill: #707B8C;"/>
+            <Label text="GYMFLOW" styleClass="brand"/>
+            <Label text="GYM MANAGEMENT" styleClass="page-subtitle"/>
+
+            <Region prefHeight="15"/>
+
+            <Button text="Dashboard" maxWidth="Infinity"
+                    styleClass="nav-button"
+                    onAction="#handleDashboard"/>
+
+            <Button text="Members" maxWidth="Infinity"
+                    styleClass="nav-button"
+                    onAction="#handleMembers"/>
+
+            <Button text="Trainers" maxWidth="Infinity"
+                    styleClass="nav-button, nav-button-active"
+                    disable="true"/>
+
+            <Button text="Fitness Classes" maxWidth="Infinity"
+                    styleClass="nav-button"
+                    onAction="#handleClasses"/>
+
+            <Button text="Bookings" maxWidth="Infinity"
+                    styleClass="nav-button"
+                    onAction="#handleBookings"/>
+
+            <Button text="Workouts" maxWidth="Infinity"
+                    styleClass="nav-button"
+                    onAction="#handleWorkouts"/>
+
+            <Button text="Reports" maxWidth="Infinity"
+                    styleClass="nav-button"
+                    onAction="#handleReports"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Label text="GYMFLOW  |  MANAGEMENT"
+                   styleClass="page-subtitle"/>
+
         </VBox>
-    </top>
+    </left>
 
     <center>
-        <VBox spacing="15" style="-fx-padding: 15 30 30 30;">
+        <VBox spacing="22" styleClass="dashboard-content">
 
-            <HBox spacing="10">
-                <TextField fx:id="txtTrainerId" promptText="Trainer ID" prefWidth="100"/>
-                <TextField fx:id="txtName" promptText="Full Name" HBox.hgrow="ALWAYS"/>
-                <TextField fx:id="txtEmail" promptText="Email" HBox.hgrow="ALWAYS"/>
-                <TextField fx:id="txtPhone" promptText="Phone" HBox.hgrow="ALWAYS"/>
-                <ComboBox fx:id="cmbSpecialisation" promptText="Specialisation" prefWidth="170"/>
-            </HBox>
+            <VBox spacing="7">
+                <Label text="Trainer Management"
+                       styleClass="page-title"/>
 
-            <HBox spacing="10">
-                <Button text="Add Trainer" onAction="#handleAddTrainer"/>
-                <Button text="Update Trainer" onAction="#handleUpdateTrainer"/>
-                <Button text="Delete Trainer" onAction="#handleDeleteTrainer"/>
-                <Button text="Clear" onAction="#handleClearFields"/>
-            </HBox>
+                <Label text="Manage your gym trainers and their specialisations."
+                       styleClass="page-subtitle"/>
+            </VBox>
 
-            <Separator/>
+            <VBox spacing="16" styleClass="stat-card">
 
-            <HBox spacing="10">
-                <TextField fx:id="txtSearch"
-                           promptText="Search by name or specialisation"
-                           HBox.hgrow="ALWAYS"/>
-                <Button text="Search" onAction="#handleSearch"/>
-                <Button text="Show All" onAction="#handleShowAll"/>
-            </HBox>
+                <Label text="Trainer Details"
+                       styleClass="section-title"/>
 
-            <TableView fx:id="tableTrainers" VBox.vgrow="ALWAYS">
-                <columns>
-                    <TableColumn fx:id="colTrainerId" text="Trainer ID" prefWidth="90"/>
-                    <TableColumn fx:id="colName" text="Name" prefWidth="150"/>
-                    <TableColumn fx:id="colEmail" text="Email" prefWidth="180"/>
-                    <TableColumn fx:id="colPhone" text="Phone" prefWidth="120"/>
-                    <TableColumn fx:id="colSpecialisation" text="Specialisation" prefWidth="160"/>
-                    <TableColumn fx:id="colHireDate" text="Hire Date" prefWidth="120"/>
-                </columns>
-            </TableView>
+                <GridPane hgap="18" vgap="14">
+
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="15"/>
+                        <ColumnConstraints percentWidth="35"/>
+                        <ColumnConstraints percentWidth="15"/>
+                        <ColumnConstraints percentWidth="35"/>
+                    </columnConstraints>
+
+                    <Label text="Trainer ID" styleClass="form-label"
+                           GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+
+                    <TextField fx:id="txtTrainerId"
+                               promptText="Enter trainer ID"
+                               styleClass="dark-input"
+                               GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="Full Name" styleClass="form-label"
+                           GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+
+                    <TextField fx:id="txtName"
+                               promptText="Enter full name"
+                               styleClass="dark-input"
+                               GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                    <Label text="Email" styleClass="form-label"
+                           GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+
+                    <TextField fx:id="txtEmail"
+                               promptText="Enter email"
+                               styleClass="dark-input"
+                               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Label text="Phone" styleClass="form-label"
+                           GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+
+                    <TextField fx:id="txtPhone"
+                               promptText="Enter phone number"
+                               styleClass="dark-input"
+                               GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                    <Label text="Specialisation" styleClass="form-label"
+                           GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+
+                    <ComboBox fx:id="cmbSpecialisation"
+                              promptText="Select specialisation"
+                              maxWidth="Infinity"
+                              styleClass="dark-input"
+                              GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                </GridPane>
+
+                <HBox spacing="10">
+
+                    <Button text="Add Trainer"
+                            onAction="#handleAddTrainer"
+                            styleClass="primary-button"/>
+
+                    <Button text="Update Trainer"
+                            onAction="#handleUpdateTrainer"
+                            styleClass="secondary-button"/>
+
+                    <Button text="Delete Trainer"
+                            onAction="#handleDeleteTrainer"
+                            styleClass="danger-button"/>
+
+                    <Button text="Clear Fields"
+                            onAction="#handleClearFields"
+                            styleClass="secondary-button"/>
+
+                </HBox>
+
+            </VBox>
+
+            <VBox spacing="15" styleClass="stat-card"
+                  VBox.vgrow="ALWAYS">
+
+                <Label text="Registered Trainers"
+                       styleClass="section-title"/>
+
+                <HBox spacing="10">
+
+                    <TextField fx:id="txtSearch"
+                               promptText="Search by name or specialisation..."
+                               styleClass="dark-input"
+                               HBox.hgrow="ALWAYS"/>
+
+                    <Button text="Search"
+                            onAction="#handleSearch"
+                            styleClass="primary-button"/>
+
+                    <Button text="Show All"
+                            onAction="#handleShowAll"
+                            styleClass="secondary-button"/>
+
+                </HBox>
+
+                <TableView fx:id="tableTrainers" VBox.vgrow="ALWAYS">
+                    <columns>
+
+                        <TableColumn fx:id="colTrainerId"
+                                     text="ID" prefWidth="65"/>
+
+                        <TableColumn fx:id="colName"
+                                     text="NAME" prefWidth="170"/>
+
+                        <TableColumn fx:id="colEmail"
+                                     text="EMAIL" prefWidth="210"/>
+
+                        <TableColumn fx:id="colPhone"
+                                     text="PHONE" prefWidth="130"/>
+
+                        <TableColumn fx:id="colSpecialisation"
+                                     text="SPECIALISATION" prefWidth="160"/>
+
+                        <TableColumn fx:id="colHireDate"
+                                     text="HIRE DATE" prefWidth="130"/>
+
+                    </columns>
+                </TableView>
+
+            </VBox>
 
         </VBox>
     </center>

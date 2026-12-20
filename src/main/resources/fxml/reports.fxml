@@ -5,92 +5,93 @@
 
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.gymflow.controller.ReportsController">
+            fx:controller="com.gymflow.controller.ReportsController"
+            prefWidth="1200" prefHeight="750"
+            stylesheets="@../css/style.css">
 
-    <top>
-        <VBox spacing="10" style="-fx-padding: 20;">
-            <HBox spacing="10" alignment="CENTER_LEFT">
-                <Button text="Dashboard" onAction="#handleDashboard"/>
-                <Label text="GymFlow Reports"
-                       style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
-            </HBox>
-            <Separator/>
+    <left>
+        <VBox spacing="12" prefWidth="220" styleClass="sidebar">
+            <Label text="GYMFLOW" styleClass="brand"/>
+            <Label text="MANAGEMENT" style="-fx-text-fill: #777777; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+
+            <Button text="Dashboard" onAction="#handleDashboard" styleClass="nav-button"/>
+            <Button text="Members" onAction="#handleMembers" styleClass="nav-button"/>
+            <Button text="Trainers" onAction="#handleTrainers" styleClass="nav-button"/>
+            <Button text="Fitness Classes" onAction="#handleClasses" styleClass="nav-button"/>
+            <Button text="Bookings" onAction="#handleBookings" styleClass="nav-button"/>
+            <Button text="Workouts" onAction="#handleWorkouts" styleClass="nav-button"/>
+            <Button text="Reports" onAction="#handleReports" styleClass="nav-button, nav-button-active" disable="true"/>
         </VBox>
-    </top>
+    </left>
 
     <center>
-        <VBox spacing="20" style="-fx-padding: 25;">
+        <VBox spacing="25" styleClass="dashboard-content">
 
-            <Label text="Gym Overview"
-                   style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <VBox spacing="6">
+                <Label text="Reports &amp; Statistics" styleClass="page-title"/>
+                <Label text="Overview of GymFlow activity and records" styleClass="page-subtitle"/>
+            </VBox>
 
-            <GridPane hgap="15" vgap="15">
+            <GridPane hgap="18" vgap="18">
 
-                <VBox spacing="10" style="-fx-padding: 20; -fx-background-color: #e8f0fe; -fx-background-radius: 10;"
+                <VBox spacing="12" styleClass="stat-card"
                       GridPane.columnIndex="0" GridPane.rowIndex="0">
-                    <Label text="Total Members"/>
-                    <Label fx:id="lblTotalMembers"
-                           text="0"
-                           style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+                    <Label text="TOTAL MEMBERS" styleClass="page-subtitle"/>
+                    <Label fx:id="lblTotalMembers" text="0"
+                           style="-fx-text-fill: #ff6b00; -fx-font-size: 32px; -fx-font-weight: bold;"/>
                 </VBox>
 
-                <VBox spacing="10" style="-fx-padding: 20; -fx-background-color: #e8f5e9; -fx-background-radius: 10;"
+                <VBox spacing="12" styleClass="stat-card"
                       GridPane.columnIndex="1" GridPane.rowIndex="0">
-                    <Label text="Total Trainers"/>
-                    <Label fx:id="lblTotalTrainers"
-                           text="0"
-                           style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+                    <Label text="TOTAL TRAINERS" styleClass="page-subtitle"/>
+                    <Label fx:id="lblTotalTrainers" text="0"
+                           style="-fx-text-fill: #ff6b00; -fx-font-size: 32px; -fx-font-weight: bold;"/>
                 </VBox>
 
-                <VBox spacing="10" style="-fx-padding: 20; -fx-background-color: #fff3e0; -fx-background-radius: 10;"
+                <VBox spacing="12" styleClass="stat-card"
                       GridPane.columnIndex="2" GridPane.rowIndex="0">
-                    <Label text="Fitness Classes"/>
-                    <Label fx:id="lblTotalClasses"
-                           text="0"
-                           style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+                    <Label text="FITNESS CLASSES" styleClass="page-subtitle"/>
+                    <Label fx:id="lblTotalClasses" text="0"
+                           style="-fx-text-fill: #ff6b00; -fx-font-size: 32px; -fx-font-weight: bold;"/>
                 </VBox>
 
-                <VBox spacing="10" style="-fx-padding: 20; -fx-background-color: #f3e5f5; -fx-background-radius: 10;"
+                <VBox spacing="12" styleClass="stat-card"
                       GridPane.columnIndex="0" GridPane.rowIndex="1">
-                    <Label text="Total Bookings"/>
-                    <Label fx:id="lblTotalBookings"
-                           text="0"
-                           style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+                    <Label text="TOTAL BOOKINGS" styleClass="page-subtitle"/>
+                    <Label fx:id="lblTotalBookings" text="0"
+                           style="-fx-text-fill: #ff6b00; -fx-font-size: 32px; -fx-font-weight: bold;"/>
                 </VBox>
 
-                <VBox spacing="10" style="-fx-padding: 20; -fx-background-color: #e0f2f1; -fx-background-radius: 10;"
+                <VBox spacing="12" styleClass="stat-card"
                       GridPane.columnIndex="1" GridPane.rowIndex="1">
-                    <Label text="Total Workouts"/>
-                    <Label fx:id="lblTotalWorkouts"
-                           text="0"
-                           style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+                    <Label text="TOTAL WORKOUTS" styleClass="page-subtitle"/>
+                    <Label fx:id="lblTotalWorkouts" text="0"
+                           style="-fx-text-fill: #ff6b00; -fx-font-size: 32px; -fx-font-weight: bold;"/>
                 </VBox>
 
             </GridPane>
 
-            <Separator/>
+            <VBox spacing="20" styleClass="stat-card">
+                <Label text="Workout Breakdown" styleClass="section-title"/>
 
-            <Label text="Workout Breakdown"
-                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                <HBox spacing="50">
+                    <VBox spacing="10">
+                        <Label text="Strength Workouts" styleClass="page-subtitle"/>
+                        <Label fx:id="lblStrengthWorkouts" text="0"
+                               style="-fx-text-fill: #ff6b00; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                    </VBox>
 
-            <HBox spacing="30">
-                <VBox spacing="8">
-                    <Label text="Strength Workouts"/>
-                    <Label fx:id="lblStrengthWorkouts"
-                           text="0"
-                           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
-                </VBox>
-
-                <VBox spacing="8">
-                    <Label text="Cardio Workouts"/>
-                    <Label fx:id="lblCardioWorkouts"
-                           text="0"
-                           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
-                </VBox>
-            </HBox>
+                    <VBox spacing="10">
+                        <Label text="Cardio Workouts" styleClass="page-subtitle"/>
+                        <Label fx:id="lblCardioWorkouts" text="0"
+                               style="-fx-text-fill: #ff6b00; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
 
             <Button text="Refresh Reports"
                     onAction="#handleRefreshReports"
+                    styleClass="primary-button"
                     maxWidth="180"/>
 
         </VBox>

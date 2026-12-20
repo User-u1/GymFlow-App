@@ -4,17 +4,13 @@ import com.gymflow.model.FitnessClass;
 import com.gymflow.model.Trainer;
 import com.gymflow.repository.TrainerRepository;
 import com.gymflow.service.FitnessClassService;
+import com.gymflow.util.NavigationUtil;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
-import javafx.scene.Node;
-import javafx.stage.Stage;
 import javafx.event.ActionEvent;
 import java.io.IOException;
-
 import java.util.ArrayList;
 
 public class FitnessClassController {
@@ -221,17 +217,37 @@ public class FitnessClassController {
 
     @FXML
     private void handleDashboard(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/dashboard.fxml");
+    }
 
-        FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/fxml/dashboard.fxml"));
+    @FXML
+    private void handleMembers(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/members.fxml");
+    }
 
-        Scene scene = new Scene(loader.load());
+    @FXML
+    private void handleTrainers(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/trainers.fxml");
+    }
 
-        Stage stage = (Stage) ((Node) event.getSource())
-                .getScene().getWindow();
+    @FXML
+    private void handleClasses(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/classes.fxml");
+    }
 
-        stage.setScene(scene);
-        stage.show();
+    @FXML
+    private void handleBookings(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/bookings.fxml");
+    }
+
+    @FXML
+    private void handleWorkouts(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/workouts.fxml");
+    }
+
+    @FXML
+    private void handleReports(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/reports.fxml");
     }
 
     private void showMessage(String title, String message) {

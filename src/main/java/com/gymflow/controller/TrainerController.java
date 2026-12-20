@@ -2,17 +2,13 @@ package com.gymflow.controller;
 
 import com.gymflow.model.Trainer;
 import com.gymflow.service.TrainerService;
+import com.gymflow.util.NavigationUtil;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
-import javafx.scene.Node;
-import javafx.stage.Stage;
 import javafx.event.ActionEvent;
 import java.io.IOException;
-
 import java.time.LocalDate;
 
 public class TrainerController {
@@ -119,11 +115,14 @@ public class TrainerController {
         try {
             int id = Integer.parseInt(txtTrainerId.getText());
 
-            Trainer existingTrainer = trainerService.getAllTrainers()
-                    .stream()
-                    .filter(trainer -> trainer.getTrainerId() == id)
-                    .findFirst()
-                    .orElse(null);
+            Trainer existingTrainer = null;
+
+            for (Trainer trainer : trainerService.getAllTrainers()) {
+                if (trainer.getTrainerId() == id) {
+                    existingTrainer = trainer;
+                    break;
+                }
+            }
 
             if (existingTrainer == null) {
                 showMessage("Error", "Trainer not found.");
@@ -191,7 +190,8 @@ public class TrainerController {
         for (Trainer trainer : trainerService.getAllTrainers()) {
 
             if (trainer.getName().toLowerCase().contains(searchText)
-                    || trainer.getSpecialisation().toLowerCase().contains(searchText)) {
+                    || trainer.getSpecialisation().toLowerCase()
+                            .contains(searchText)) {
                 results.add(trainer);
             }
         }
@@ -207,17 +207,37 @@ public class TrainerController {
 
     @FXML
     private void handleDashboard(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/dashboard.fxml");
+    }
 
-        FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/fxml/dashboard.fxml"));
+    @FXML
+    private void handleMembers(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/members.fxml");
+    }
 
-        Scene scene = new Scene(loader.load());
+    @FXML
+    private void handleTrainers(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/trainers.fxml");
+    }
 
-        Stage stage = (Stage) ((Node) event.getSource())
-                .getScene().getWindow();
+    @FXML
+    private void handleClasses(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/classes.fxml");
+    }
 
-        stage.setScene(scene);
-        stage.show();
+    @FXML
+    private void handleBookings(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/bookings.fxml");
+    }
+
+    @FXML
+    private void handleWorkouts(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/workouts.fxml");
+    }
+
+    @FXML
+    private void handleReports(ActionEvent event) throws IOException {
+        NavigationUtil.navigate(event, "/fxml/reports.fxml");
     }
 
     private void showMessage(String title, String message) {

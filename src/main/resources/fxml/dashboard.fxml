@@ -1,3 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
@@ -5,84 +7,152 @@
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.gymflow.controller.DashboardController"
             prefWidth="1100"
-            prefHeight="700">
+            prefHeight="700"
+            stylesheets="@../css/style.css">
 
     <left>
-        <VBox prefWidth="210" spacing="20"
-              style="-fx-background-color: #202B3C; -fx-padding: 25;">
+        <VBox prefWidth="220" spacing="15" styleClass="sidebar">
 
-            <Label text="GYMFLOW"
-                   style="-fx-text-fill: white; -fx-font-size: 25px; -fx-font-weight: bold;"/>
+            <Label text="GYMFLOW" styleClass="brand"/>
+            <Label text="GYM MANAGEMENT" styleClass="page-subtitle"/>
 
-            <Button text="Dashboard" maxWidth="Infinity" onAction="#handleDashboard"/>
-            <Button text="Members" maxWidth="Infinity" onAction="#handleMembers"/>
-            <Button text="Trainers" maxWidth="Infinity" onAction="#handleTrainers"/>
-            <Button text="Fitness Classes" maxWidth="Infinity" onAction="#handleClasses"/>
-            <Button text="Bookings" maxWidth="Infinity" onAction="#handleBookings"/>
-            <Button text="Workouts" maxWidth="Infinity" onAction="#handleWorkouts"/>
-            <Button text="Reports" maxWidth="Infinity" onAction="#handleReports"/>
+            <Region prefHeight="15"/>
+
+            <Button text="Dashboard"
+                    maxWidth="Infinity"
+                    styleClass="nav-button, nav-button-active"
+                    onAction="#handleDashboard"/>
+
+            <Button text="Members"
+                    maxWidth="Infinity"
+                    styleClass="nav-button"
+                    onAction="#handleMembers"/>
+
+            <Button text="Trainers"
+                    maxWidth="Infinity"
+                    styleClass="nav-button"
+                    onAction="#handleTrainers"/>
+
+            <Button text="Fitness Classes"
+                    maxWidth="Infinity"
+                    styleClass="nav-button"
+                    onAction="#handleClasses"/>
+
+            <Button text="Bookings"
+                    maxWidth="Infinity"
+                    styleClass="nav-button"
+                    onAction="#handleBookings"/>
+
+            <Button text="Workouts"
+                    maxWidth="Infinity"
+                    styleClass="nav-button"
+                    onAction="#handleWorkouts"/>
+
+            <Button text="Reports"
+                    maxWidth="Infinity"
+                    styleClass="nav-button"
+                    onAction="#handleReports"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Label text="GYMFLOW  |  MANAGEMENT"
+                   styleClass="page-subtitle"/>
 
         </VBox>
     </left>
 
     <center>
-        <VBox spacing="25" style="-fx-padding: 30;">
+        <VBox spacing="25" styleClass="dashboard-content">
 
-            <Label text="GymFlow Dashboard"
-                   style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+            <VBox spacing="7">
+                <Label text="Dashboard" styleClass="page-title"/>
+                <Label text="Welcome to your gym management overview."
+                       styleClass="page-subtitle"/>
+            </VBox>
 
-            <HBox spacing="20">
+            <HBox spacing="18">
 
-                <VBox spacing="10" HBox.hgrow="ALWAYS"
-                      style="-fx-background-color: white; -fx-padding: 20;">
-                    <Label text="Total Members"/>
+                <VBox spacing="12"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="stat-card">
+
+                    <Label text="TOTAL MEMBERS" styleClass="stat-label"/>
+
                     <Label fx:id="lblTotalMembers"
                            text="0"
-                           style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+                           styleClass="stat-value"/>
+
+                    <Label text="Registered members"
+                           styleClass="page-subtitle"/>
                 </VBox>
 
-                <VBox spacing="10" HBox.hgrow="ALWAYS"
-                      style="-fx-background-color: white; -fx-padding: 20;">
-                    <Label text="Upcoming Classes"/>
+                <VBox spacing="12"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="stat-card">
+
+                    <Label text="UPCOMING CLASSES" styleClass="stat-label"/>
+
                     <Label fx:id="lblUpcomingClasses"
                            text="0"
-                           style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+                           styleClass="stat-value"/>
+
+                    <Label text="Scheduled fitness classes"
+                           styleClass="page-subtitle"/>
                 </VBox>
 
-                <VBox spacing="10" HBox.hgrow="ALWAYS"
-                      style="-fx-background-color: white; -fx-padding: 20;">
-                    <Label text="Active Bookings"/>
+                <VBox spacing="12"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="stat-card">
+
+                    <Label text="ACTIVE BOOKINGS" styleClass="stat-label"/>
+
                     <Label fx:id="lblActiveBookings"
                            text="0"
-                           style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+                           styleClass="stat-value"/>
+
+                    <Label text="Recorded class bookings"
+                           styleClass="page-subtitle"/>
                 </VBox>
 
             </HBox>
 
-            <Label text="Upcoming Fitness Classes"
-                   style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <VBox spacing="15" VBox.vgrow="ALWAYS">
 
-            <TableView fx:id="tableUpcomingClasses" prefHeight="250">
-                <columns>
+                <VBox spacing="5">
+                    <Label text="Upcoming Fitness Classes"
+                           styleClass="section-title"/>
 
-                    <TableColumn fx:id="colClass"
-                                 text="Class"
-                                 prefWidth="180"/>
+                    <Label text="Keep track of your scheduled classes."
+                           styleClass="page-subtitle"/>
+                </VBox>
 
-                    <TableColumn fx:id="colTrainer"
-                                 text="Trainer"
-                                 prefWidth="180"/>
+                <TableView fx:id="tableUpcomingClasses"
+                           prefHeight="350"
+                           VBox.vgrow="ALWAYS">
 
-                    <TableColumn fx:id="colDate"
-                                 text="Date"
-                                 prefWidth="150"/>
+                    <columns>
 
-                    <TableColumn fx:id="colAvailableSpaces"
-                                 text="Available Spaces"
-                                 prefWidth="180"/>
+                        <TableColumn fx:id="colClass"
+                                     text="CLASS"
+                                     prefWidth="200"/>
 
-                </columns>
-            </TableView>
+                        <TableColumn fx:id="colTrainer"
+                                     text="TRAINER"
+                                     prefWidth="200"/>
+
+                        <TableColumn fx:id="colDate"
+                                     text="DATE"
+                                     prefWidth="160"/>
+
+                        <TableColumn fx:id="colAvailableSpaces"
+                                     text="AVAILABLE SPACES"
+                                     prefWidth="200"/>
+
+                    </columns>
+
+                </TableView>
+
+            </VBox>
 
         </VBox>
     </center>

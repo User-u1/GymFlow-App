@@ -1,0 +1,25 @@
+# Compiled Java files
+*.class
+
+# Java build output
+bin/
+out/
+build/
+target/
+
+# VS Code workspace settings
+.vscode/
+*.code-workspace
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary and log files
+*.log
+*.tmp

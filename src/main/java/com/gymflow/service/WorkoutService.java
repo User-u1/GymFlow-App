@@ -7,6 +7,7 @@ import com.gymflow.model.Member;
 import com.gymflow.repository.WorkoutRepository;
 import com.gymflow.repository.MemberRepository;
 import com.gymflow.util.ValidationUtil;
+import com.gymflow.util.DateUtil;
 import java.util.ArrayList;
 
 public class WorkoutService {
@@ -91,6 +92,8 @@ public class WorkoutService {
         if (ValidationUtil.isEmpty(workout.getDate())) {
             throw new IllegalArgumentException("Please enter a workout date.");
         }
+
+        DateUtil.parseDate(workout.getDate());
 
         if (workout.getDuration() <= 0) {
             throw new IllegalArgumentException("Workout duration must be greater than zero.");

@@ -6,6 +6,7 @@ import com.gymflow.repository.MemberRepository;
 import com.gymflow.repository.FitnessClassRepository;
 import com.gymflow.repository.BookingRepository;
 import com.gymflow.repository.TrainerRepository;
+import com.gymflow.util.DateUtil;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -57,15 +58,21 @@ public class DashboardController {
         @FXML
         public void initialize() {
 
-                colClass.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getClassName()));
+                colClass.setCellValueFactory(
+                                cell -> new SimpleStringProperty(
+                                                cell.getValue().getClassName()));
 
                 colTrainer.setCellValueFactory(
-                                cell -> new SimpleStringProperty(getTrainerName(cell.getValue().getTrainerId())));
+                                cell -> new SimpleStringProperty(
+                                                getTrainerName(cell.getValue().getTrainerId())));
 
-                colDate.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getDate()));
+                colDate.setCellValueFactory(
+                                cell -> new SimpleStringProperty(
+                                                DateUtil.formatDate(cell.getValue().getDate())));
 
-                colAvailableSpaces.setCellValueFactory(cell -> new SimpleStringProperty(
-                                String.valueOf(getAvailableSpaces(cell.getValue()))));
+                colAvailableSpaces.setCellValueFactory(
+                                cell -> new SimpleStringProperty(
+                                                String.valueOf(getAvailableSpaces(cell.getValue()))));
 
                 loadDashboard();
         }
@@ -83,15 +90,16 @@ public class DashboardController {
                 for (FitnessClass fitnessClass : classRepository.getAllClasses()) {
 
                         try {
-                                LocalDate classDate = LocalDate.parse(fitnessClass.getDate());
+                                LocalDate classDate = DateUtil.parseStoredDate(fitnessClass.getDate());
 
                                 if (!classDate.isBefore(LocalDate.now())) {
                                         upcomingClasses.add(fitnessClass);
                                 }
 
-                        } catch (Exception e) {
-                                System.out.println("Skipping class with invalid date: "
-                                                + fitnessClass.getClassId());
+                        } catch (IllegalArgumentException e) {
+                                System.out.println(
+                                                "Skipping class with invalid date: "
+                                                                + fitnessClass.getClassId());
                         }
                 }
 
@@ -123,7 +131,9 @@ public class DashboardController {
                         }
                 }
 
-                return Math.max(0, fitnessClass.getCapacity() - totalBookings);
+                return Math.max(
+                                0,
+                                fitnessClass.getCapacity() - totalBookings);
         }
 
         @FXML
@@ -161,7 +171,8 @@ public class DashboardController {
                 loadScreen(event, "/fxml/reports.fxml");
         }
 
-        private void loadScreen(ActionEvent event, String path) throws IOException {
+        private void loadScreen(ActionEvent event, String path)
+                        throws IOException {
 
                 FXMLLoader loader = new FXMLLoader(getClass().getResource(path));
 

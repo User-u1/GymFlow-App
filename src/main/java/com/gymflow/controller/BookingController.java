@@ -6,7 +6,9 @@ import com.gymflow.model.FitnessClass;
 import com.gymflow.repository.MemberRepository;
 import com.gymflow.repository.FitnessClassRepository;
 import com.gymflow.service.BookingService;
+import com.gymflow.util.DateUtil;
 import com.gymflow.util.NavigationUtil;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -16,9 +18,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.control.cell.PropertyValueFactory;
 import java.io.IOException;
-import java.time.LocalDate;
 
 public class BookingController {
 
@@ -60,10 +60,18 @@ public class BookingController {
         bookingService = new BookingService();
         bookingList = FXCollections.observableArrayList();
 
-        colBookingId.setCellValueFactory(new PropertyValueFactory<>("bookingId"));
-        colMemberId.setCellValueFactory(new PropertyValueFactory<>("memberId"));
-        colClassId.setCellValueFactory(new PropertyValueFactory<>("classId"));
-        colBookingDate.setCellValueFactory(new PropertyValueFactory<>("bookingDate"));
+        colBookingId.setCellValueFactory(
+                new javafx.scene.control.cell.PropertyValueFactory<>("bookingId"));
+
+        colMemberId.setCellValueFactory(
+                new javafx.scene.control.cell.PropertyValueFactory<>("memberId"));
+
+        colClassId.setCellValueFactory(
+                new javafx.scene.control.cell.PropertyValueFactory<>("classId"));
+
+        colBookingDate.setCellValueFactory(
+                cell -> new SimpleStringProperty(
+                        DateUtil.formatDate(cell.getValue().getBookingDate())));
 
         loadMembers();
         loadClasses();
@@ -104,7 +112,7 @@ public class BookingController {
                     cmbMember.getValue().getMemberId(),
                     cmbClass.getValue().getClassId(),
                     txtBookingDate.getText().trim().isEmpty()
-                            ? LocalDate.now().toString()
+                            ? DateUtil.formatToday()
                             : txtBookingDate.getText().trim());
 
             bookingService.addBooking(booking);

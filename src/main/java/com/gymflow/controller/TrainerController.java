@@ -2,6 +2,7 @@ package com.gymflow.controller;
 
 import com.gymflow.model.Trainer;
 import com.gymflow.service.TrainerService;
+import com.gymflow.util.DateUtil;
 import com.gymflow.util.NavigationUtil;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -9,7 +10,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.event.ActionEvent;
 import java.io.IOException;
-import java.time.LocalDate;
 
 public class TrainerController {
 
@@ -75,7 +75,7 @@ public class TrainerController {
 
         colHireDate.setCellValueFactory(
                 cell -> new javafx.beans.property.SimpleStringProperty(
-                        cell.getValue().getHireDate()));
+                        DateUtil.formatDate(cell.getValue().getHireDate())));
 
         trainerList.setAll(trainerService.getAllTrainers());
         tableTrainers.setItems(trainerList);
@@ -93,7 +93,7 @@ public class TrainerController {
                     txtEmail.getText(),
                     txtPhone.getText(),
                     cmbSpecialisation.getValue(),
-                    LocalDate.now().toString());
+                    DateUtil.formatToday());
 
             trainerService.addTrainer(trainer);
             trainerList.setAll(trainerService.getAllTrainers());

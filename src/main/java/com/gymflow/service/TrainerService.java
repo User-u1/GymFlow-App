@@ -23,6 +23,10 @@ public class TrainerService {
             throw new IllegalArgumentException("Trainer cannot be empty");
         }
 
+        if (trainer.getTrainerId() <= 0) {
+            throw new IllegalArgumentException("Trainer ID must be greater than zero");
+        }
+
         if (ValidationUtil.isEmpty(trainer.getName())) {
             throw new IllegalArgumentException("Trainer name cannot be empty");
         }
@@ -48,6 +52,10 @@ public class TrainerService {
             throw new IllegalArgumentException("Trainer cannot be empty");
         }
 
+        if (trainer.getTrainerId() <= 0) {
+            throw new IllegalArgumentException("Trainer ID must be greater than zero");
+        }
+
         if (trainerRepository.findTrainerById(trainer.getTrainerId()) == null) {
             throw new IllegalArgumentException("Trainer not found");
         }
@@ -64,6 +72,10 @@ public class TrainerService {
     }
 
     public void deleteTrainer(int trainerId) {
+
+        if (trainerId <= 0) {
+            throw new IllegalArgumentException("Trainer ID must be greater than zero");
+        }
 
         if (trainerRepository.findTrainerById(trainerId) == null) {
             throw new IllegalArgumentException("Trainer not found");

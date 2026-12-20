@@ -27,6 +27,10 @@ public class MemberService {
             throw new IllegalArgumentException("Member cannot be empty");
         }
 
+        if (member.getMemberId() <= 0) {
+            throw new IllegalArgumentException("Member ID must be greater than zero");
+        }
+
         if (ValidationUtil.isEmpty(member.getName())) {
             throw new IllegalArgumentException("Member name cannot be empty");
         }
@@ -52,6 +56,10 @@ public class MemberService {
             throw new IllegalArgumentException("Member cannot be empty");
         }
 
+        if (member.getMemberId() <= 0) {
+            throw new IllegalArgumentException("Member ID must be greater than zero");
+        }
+
         if (memberRepository.findMemberById(member.getMemberId()) == null) {
             throw new IllegalArgumentException("Member not found");
         }
@@ -68,6 +76,10 @@ public class MemberService {
     }
 
     public void deleteMember(int memberId) {
+
+        if (memberId <= 0) {
+            throw new IllegalArgumentException("Member ID must be greater than zero");
+        }
 
         if (memberRepository.findMemberById(memberId) == null) {
             throw new IllegalArgumentException("Member not found");

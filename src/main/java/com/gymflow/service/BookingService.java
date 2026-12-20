@@ -7,6 +7,7 @@ import com.gymflow.repository.BookingRepository;
 import com.gymflow.repository.MemberRepository;
 import com.gymflow.repository.FitnessClassRepository;
 import com.gymflow.util.ValidationUtil;
+import com.gymflow.util.DateUtil;
 import java.util.ArrayList;
 
 public class BookingService {
@@ -38,6 +39,8 @@ public class BookingService {
         if (ValidationUtil.isEmpty(booking.getBookingDate())) {
             throw new IllegalArgumentException("Booking date is required.");
         }
+
+        DateUtil.parseDate(booking.getBookingDate());
 
         for (Booking existingBooking : bookingRepository.getAllBookings()) {
 

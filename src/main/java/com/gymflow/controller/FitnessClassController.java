@@ -4,6 +4,7 @@ import com.gymflow.model.FitnessClass;
 import com.gymflow.model.Trainer;
 import com.gymflow.repository.TrainerRepository;
 import com.gymflow.service.FitnessClassService;
+import com.gymflow.util.DateUtil;
 import com.gymflow.util.NavigationUtil;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -73,7 +74,7 @@ public class FitnessClassController {
 
         colDate.setCellValueFactory(
                 cell -> new javafx.beans.property.SimpleStringProperty(
-                        cell.getValue().getDate()));
+                        DateUtil.formatDate(cell.getValue().getDate())));
 
         colTime.setCellValueFactory(
                 cell -> new javafx.beans.property.SimpleStringProperty(
@@ -105,7 +106,7 @@ public class FitnessClassController {
                     id,
                     txtClassName.getText(),
                     trainer.getTrainerId(),
-                    txtDate.getText(),
+                    txtDate.getText().trim(),
                     txtTime.getText(),
                     capacity,
                     txtDescription.getText());
@@ -142,7 +143,7 @@ public class FitnessClassController {
                     id,
                     txtClassName.getText(),
                     trainer.getTrainerId(),
-                    txtDate.getText(),
+                    txtDate.getText().trim(),
                     txtTime.getText(),
                     capacity,
                     txtDescription.getText());

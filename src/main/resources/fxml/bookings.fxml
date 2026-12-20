@@ -53,7 +53,7 @@
                     <ComboBox fx:id="cmbClass" promptText="Select class" maxWidth="Infinity" styleClass="dark-input" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
 
                     <Label text="Booking Date" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
-                    <TextField fx:id="txtBookingDate" promptText="YYYY-MM-DD (optional)" styleClass="dark-input" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <TextField fx:id="txtBookingDate" promptText="DD-MM-YYYY (optional)" styleClass="dark-input" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
                 </GridPane>
 
                 <HBox spacing="10">

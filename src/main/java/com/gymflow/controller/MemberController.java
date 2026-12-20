@@ -2,6 +2,7 @@ package com.gymflow.controller;
 
 import com.gymflow.model.Member;
 import com.gymflow.service.MemberService;
+import com.gymflow.util.DateUtil;
 import com.gymflow.util.NavigationUtil;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -9,7 +10,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.event.ActionEvent;
 import java.io.IOException;
-import java.time.LocalDate;
 
 public class MemberController {
 
@@ -74,7 +74,7 @@ public class MemberController {
 
         colJoinDate.setCellValueFactory(
                 cell -> new javafx.beans.property.SimpleStringProperty(
-                        cell.getValue().getJoinDate()));
+                        DateUtil.formatDate(cell.getValue().getJoinDate())));
 
         memberList.setAll(memberService.getAllMembers());
         tableMembers.setItems(memberList);
@@ -92,7 +92,7 @@ public class MemberController {
                     txtEmail.getText(),
                     txtPhone.getText(),
                     cmbMembership.getValue(),
-                    LocalDate.now().toString());
+                    DateUtil.formatToday());
 
             memberService.addMember(member);
             memberList.setAll(memberService.getAllMembers());
@@ -114,13 +114,27 @@ public class MemberController {
         try {
             int id = Integer.parseInt(txtMemberId.getText());
 
+            Member existingMember = null;
+
+            for (Member member : memberService.getAllMembers()) {
+                if (member.getMemberId() == id) {
+                    existingMember = member;
+                    break;
+                }
+            }
+
+            if (existingMember == null) {
+                showMessage("Error", "Member not found.");
+                return;
+            }
+
             Member member = new Member(
                     id,
                     txtName.getText(),
                     txtEmail.getText(),
                     txtPhone.getText(),
                     cmbMembership.getValue(),
-                    LocalDate.now().toString());
+                    existingMember.getJoinDate());
 
             memberService.updateMember(member);
             memberList.setAll(memberService.getAllMembers());

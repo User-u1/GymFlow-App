@@ -6,6 +6,7 @@ import com.gymflow.model.CardioWorkout;
 import com.gymflow.model.Member;
 import com.gymflow.repository.MemberRepository;
 import com.gymflow.service.WorkoutService;
+import com.gymflow.util.DateUtil;
 import com.gymflow.util.NavigationUtil;
 
 import javafx.collections.FXCollections;
@@ -81,7 +82,7 @@ public class WorkoutController {
                 data.getValue().getMemberId()).asObject());
 
         colDate.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(
-                data.getValue().getDate()));
+                DateUtil.formatDate(data.getValue().getDate())));
 
         colDuration.setCellValueFactory(data -> new javafx.beans.property.SimpleIntegerProperty(
                 data.getValue().getDuration()).asObject());
@@ -112,7 +113,7 @@ public class WorkoutController {
 
             int workoutId = Integer.parseInt(txtWorkoutId.getText());
             int memberId = cmbMember.getValue().getMemberId();
-            String date = txtDate.getText();
+            String date = txtDate.getText().trim();
             int duration = Integer.parseInt(txtDuration.getText());
 
             Workout workout;
@@ -159,7 +160,7 @@ public class WorkoutController {
 
             int workoutId = Integer.parseInt(txtWorkoutId.getText());
             int memberId = cmbMember.getValue().getMemberId();
-            String date = txtDate.getText();
+            String date = txtDate.getText().trim();
             int duration = Integer.parseInt(txtDuration.getText());
 
             Workout workout;
@@ -216,7 +217,7 @@ public class WorkoutController {
         }
 
         txtWorkoutId.setText(String.valueOf(workout.getWorkoutId()));
-        txtDate.setText(workout.getDate());
+        txtDate.setText(DateUtil.formatDate(workout.getDate()));
         txtDuration.setText(String.valueOf(workout.getDuration()));
 
         for (Member member : cmbMember.getItems()) {

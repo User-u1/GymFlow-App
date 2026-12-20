@@ -50,7 +50,7 @@
                     <ComboBox fx:id="cmbMember" promptText="Select member" maxWidth="Infinity" styleClass="dark-input" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
 
                     <Label text="Date" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-                    <TextField fx:id="txtDate" promptText="YYYY-MM-DD" styleClass="dark-input" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtDate" promptText="DD-MM-YYYY" styleClass="dark-input" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
 
                     <Label text="Duration (minutes)" styleClass="form-label" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
                     <TextField fx:id="txtDuration" promptText="Enter duration" styleClass="dark-input" GridPane.columnIndex="3" GridPane.rowIndex="1"/>

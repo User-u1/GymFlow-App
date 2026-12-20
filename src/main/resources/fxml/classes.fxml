@@ -108,7 +108,7 @@
                            GridPane.columnIndex="2" GridPane.rowIndex="1"/>
 
                     <TextField fx:id="txtDate"
-                               promptText="YYYY-MM-DD"
+                               promptText="DD-MM-YYYY"
                                styleClass="dark-input"
                                GridPane.columnIndex="3" GridPane.rowIndex="1"/>
 

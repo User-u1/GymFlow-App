@@ -11,6 +11,10 @@ import javafx.scene.control.*;
 import javafx.event.ActionEvent;
 import java.io.IOException;
 
+/**
+ * Controls the trainers screen and handles user interactions.
+ * Uses TrainerService to manage trainer information.
+ */
 public class TrainerController {
 
     @FXML
@@ -44,15 +48,18 @@ public class TrainerController {
 
     private TrainerService trainerService = new TrainerService();
 
+    // Stores the trainers displayed in the table.
     private ObservableList<Trainer> trainerList = FXCollections.observableArrayList();
 
     @FXML
     public void initialize() {
 
+        // Provides the available specialisations in the selection box.
         cmbSpecialisation.setItems(FXCollections.observableArrayList(
                 "Personal Training", "Strength Training",
                 "Cardio", "Yoga", "Fitness"));
 
+        // Connects each table column to the corresponding Trainer property.
         colTrainerId.setCellValueFactory(
                 cell -> new javafx.beans.property.SimpleObjectProperty<>(
                         cell.getValue().getTrainerId()));
@@ -73,10 +80,12 @@ public class TrainerController {
                 cell -> new javafx.beans.property.SimpleStringProperty(
                         cell.getValue().getSpecialisation()));
 
+        // Formats hire dates before displaying them in the table.
         colHireDate.setCellValueFactory(
                 cell -> new javafx.beans.property.SimpleStringProperty(
                         DateUtil.formatDate(cell.getValue().getHireDate())));
 
+        // Loads existing trainers when the screen opens.
         trainerList.setAll(trainerService.getAllTrainers());
         tableTrainers.setItems(trainerList);
     }
@@ -87,6 +96,7 @@ public class TrainerController {
         try {
             int id = Integer.parseInt(txtTrainerId.getText());
 
+            // Creates a trainer using the information entered in the form.
             Trainer trainer = new Trainer(
                     id,
                     txtName.getText(),
@@ -95,6 +105,7 @@ public class TrainerController {
                     cmbSpecialisation.getValue(),
                     DateUtil.formatToday());
 
+            // Saves the trainer and refreshes the table.
             trainerService.addTrainer(trainer);
             trainerList.setAll(trainerService.getAllTrainers());
 
@@ -117,6 +128,7 @@ public class TrainerController {
 
             Trainer existingTrainer = null;
 
+            // Finds the trainer so their original hire date can be preserved.
             for (Trainer trainer : trainerService.getAllTrainers()) {
                 if (trainer.getTrainerId() == id) {
                     existingTrainer = trainer;
@@ -129,6 +141,7 @@ public class TrainerController {
                 return;
             }
 
+            // Creates the updated trainer while keeping the original hire date.
             Trainer trainer = new Trainer(
                     id,
                     txtName.getText(),
@@ -157,6 +170,7 @@ public class TrainerController {
         try {
             int id = Integer.parseInt(txtTrainerId.getText());
 
+            // Deletes the trainer using the ID entered in the form.
             trainerService.deleteTrainer(id);
             trainerList.setAll(trainerService.getAllTrainers());
 
@@ -187,6 +201,7 @@ public class TrainerController {
 
         ObservableList<Trainer> results = FXCollections.observableArrayList();
 
+        // Searches trainers by name or specialisation.
         for (Trainer trainer : trainerService.getAllTrainers()) {
 
             if (trainer.getName().toLowerCase().contains(searchText)
@@ -204,6 +219,8 @@ public class TrainerController {
         tableTrainers.setItems(trainerList);
         txtSearch.clear();
     }
+
+    // Navigation methods open the different sections of GymFlow.
 
     @FXML
     private void handleDashboard(ActionEvent event) throws IOException {
@@ -240,6 +257,7 @@ public class TrainerController {
         NavigationUtil.navigate(event, "/fxml/reports.fxml");
     }
 
+    // Displays a message to the user using a JavaFX alert window.
     private void showMessage(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle(title);

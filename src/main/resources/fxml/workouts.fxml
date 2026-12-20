@@ -3,12 +3,19 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
+<!--
+    Workout management screen for GymFlow.
+    This screen allows staff to record and manage member training sessions.
+    It supports both strength and cardio workouts, with different details
+    collected depending on the selected workout type.
+-->
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.gymflow.controller.WorkoutController"
             prefWidth="1200" prefHeight="750"
             stylesheets="@../css/style.css">
 
+    <!-- Sidebar navigation for accessing the other application sections. -->
     <left>
         <VBox spacing="12" prefWidth="220" styleClass="sidebar">
             <Label text="GYMFLOW" styleClass="brand"/>
@@ -19,7 +26,10 @@
             <Button text="Trainers" onAction="#handleTrainers" styleClass="nav-button"/>
             <Button text="Fitness Classes" onAction="#handleClasses" styleClass="nav-button"/>
             <Button text="Bookings" onAction="#handleBookings" styleClass="nav-button"/>
+
+            <!-- Highlights the current section and prevents unnecessary navigation. -->
             <Button text="Workouts" onAction="#handleWorkouts" styleClass="nav-button, nav-button-active" disable="true"/>
+
             <Button text="Reports" onAction="#handleReports" styleClass="nav-button"/>
         </VBox>
     </left>
@@ -32,6 +42,11 @@
                 <Label text="Record and manage member training sessions" styleClass="page-subtitle"/>
             </VBox>
 
+            <!--
+                Workout form containing the information required to create
+                or update a training session. Some fields are specific to
+                strength workouts, while others are used for cardio workouts.
+            -->
             <VBox spacing="15" styleClass="stat-card">
                 <Label text="Workout Details" styleClass="section-title"/>
 
@@ -58,6 +73,7 @@
                     <Label text="Workout Type" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
                     <ComboBox fx:id="cmbWorkoutType" promptText="Select type" maxWidth="Infinity" styleClass="dark-input" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
 
+                    <!-- Strength workout fields. -->
                     <Label text="Exercise Name" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
                     <TextField fx:id="txtExerciseName" promptText="e.g. Bench Press" styleClass="dark-input" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
 
@@ -70,6 +86,7 @@
                     <Label text="Weight (kg)" styleClass="form-label" GridPane.columnIndex="2" GridPane.rowIndex="4"/>
                     <TextField fx:id="txtWeight" promptText="Enter weight" styleClass="dark-input" GridPane.columnIndex="3" GridPane.rowIndex="4"/>
 
+                    <!-- Cardio workout fields. -->
                     <Label text="Activity Type" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
                     <TextField fx:id="txtActivityType" promptText="e.g. Running" styleClass="dark-input" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
 
@@ -77,6 +94,7 @@
                     <TextField fx:id="txtDistance" promptText="Enter distance" styleClass="dark-input" GridPane.columnIndex="3" GridPane.rowIndex="5"/>
                 </GridPane>
 
+                <!-- Buttons for the available workout record operations. -->
                 <HBox spacing="10">
                     <Button text="Add Workout" onAction="#handleAddWorkout" styleClass="primary-button"/>
                     <Button text="Update Workout" onAction="#handleUpdateWorkout" styleClass="secondary-button"/>
@@ -85,6 +103,11 @@
                 </HBox>
             </VBox>
 
+            <!--
+                Displays saved workout records. Selecting a row allows
+                the corresponding workout details to be loaded into the form.
+                The search controls help find specific workout records.
+            -->
             <VBox spacing="15" styleClass="stat-card" VBox.vgrow="ALWAYS">
                 <HBox alignment="CENTER_LEFT" spacing="12">
                     <Label text="Workout Records" styleClass="section-title"/>

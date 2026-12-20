@@ -9,18 +9,28 @@ import com.gymflow.util.ValidationUtil;
 import com.gymflow.util.DateUtil;
 import java.util.ArrayList;
 
+/**
+ * Handles the operations for managing fitness classes.
+ * Checks the class information and makes sure that trainers and bookings are
+ * handled correctly.
+ */
 public class FitnessClassService {
 
     private FitnessClassRepository classRepository;
     private TrainerRepository trainerRepository;
     private BookingRepository bookingRepository;
 
+    // Creates the repositories needed to manage fitness classes.
     public FitnessClassService() {
         classRepository = new FitnessClassRepository();
         trainerRepository = new TrainerRepository();
         bookingRepository = new BookingRepository();
     }
 
+    /**
+     * Validates a new fitness class before saving it.
+     * Checks the class details, ID and assigned trainer.
+     */
     public void addClass(FitnessClass fitnessClass) {
 
         if (fitnessClass == null) {
@@ -56,10 +66,16 @@ public class FitnessClassService {
         classRepository.addClass(fitnessClass);
     }
 
+    // Returns all fitness classes stored in the repository.
     public ArrayList<FitnessClass> getAllClasses() {
         return classRepository.getAllClasses();
     }
 
+    /**
+     * Validates the updated class details before saving them.
+     * Also checks that the new capacity is not lower than the number of bookings
+     * already made for the class.
+     */
     public void updateClass(FitnessClass fitnessClass) {
 
         if (fitnessClass == null) {
@@ -92,6 +108,7 @@ public class FitnessClassService {
             throw new IllegalArgumentException("Selected trainer does not exist");
         }
 
+        // Counts the existing bookings for this class.
         int bookingCount = 0;
 
         for (Booking booking : bookingRepository.getAllBookings()) {
@@ -108,6 +125,10 @@ public class FitnessClassService {
         classRepository.updateClass(fitnessClass);
     }
 
+    /**
+     * Checks whether a class can be deleted before removing it.
+     * A class cannot be deleted while it has existing bookings.
+     */
     public void deleteClass(int classId) {
 
         if (classId <= 0) {

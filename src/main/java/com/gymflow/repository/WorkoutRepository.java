@@ -6,25 +6,34 @@ import com.gymflow.model.CardioWorkout;
 import java.io.*;
 import java.util.ArrayList;
 
+/**
+ * Handles the storage and retrieval of workout records.
+ * Workout information is saved in a text file so it can be loaded again when
+ * the application is restarted.
+ */
 public class WorkoutRepository {
 
     private ArrayList<Workout> workouts;
     private final String filePath = "data/workouts.txt";
 
+    // Creates the workout list and loads any saved records.
     public WorkoutRepository() {
         workouts = new ArrayList<>();
         loadWorkouts();
     }
 
+    // Returns all workouts currently stored in the application.
     public ArrayList<Workout> getAllWorkouts() {
         return workouts;
     }
 
+    // Adds a workout to the list and saves the updated data.
     public void addWorkout(Workout workout) {
         workouts.add(workout);
         saveWorkouts();
     }
 
+    // Finds a workout by its ID and replaces it with the updated version.
     public void updateWorkout(Workout updatedWorkout) {
         for (int i = 0; i < workouts.size(); i++) {
             if (workouts.get(i).getWorkoutId() == updatedWorkout.getWorkoutId()) {
@@ -35,6 +44,7 @@ public class WorkoutRepository {
         }
     }
 
+    // Removes a workout using its ID and saves the updated list.
     public void deleteWorkout(int workoutId) {
         for (int i = 0; i < workouts.size(); i++) {
             if (workouts.get(i).getWorkoutId() == workoutId) {
@@ -45,6 +55,11 @@ public class WorkoutRepository {
         }
     }
 
+    /**
+     * Writes all workouts to the text file.
+     * The record type is saved first so the correct workout subclass can be
+     * recreated when the data is loaded.
+     */
     private void saveWorkouts() {
 
         File file = new File(filePath);
@@ -88,6 +103,11 @@ public class WorkoutRepository {
         }
     }
 
+    /**
+     * Reads saved workouts from the text file.
+     * Checks the record type to create either a StrengthWorkout or CardioWorkout
+     * object. Invalid numeric records are skipped.
+     */
     private void loadWorkouts() {
 
         File file = new File(filePath);

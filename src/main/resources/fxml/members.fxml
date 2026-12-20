@@ -3,6 +3,11 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
+<!--
+    Member management screen for GymFlow.
+    This screen allows staff to register new members, update existing records, 
+    remove members and search through the registered members.
+-->
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.gymflow.controller.MemberController"
@@ -10,6 +15,7 @@
             prefHeight="700"
             stylesheets="@../css/style.css">
 
+    <!-- Navigation sidebar used to move between application sections. -->
     <left>
         <VBox prefWidth="220" spacing="15" styleClass="sidebar">
 
@@ -22,6 +28,7 @@
                     styleClass="nav-button"
                     onAction="#handleDashboard"/>
 
+            <!-- The current section is highlighted and its button is disabled. -->
             <Button text="Members" maxWidth="Infinity"
                     styleClass="nav-button, nav-button-active"
                     disable="true"/>
@@ -46,6 +53,7 @@
                     styleClass="nav-button"
                     onAction="#handleReports"/>
 
+            <!-- Keeps the footer at the bottom of the sidebar. -->
             <Region VBox.vgrow="ALWAYS"/>
 
             <Label text="GYMFLOW  |  MANAGEMENT"
@@ -65,6 +73,7 @@
                        styleClass="page-subtitle"/>
             </VBox>
 
+            <!-- Form used to enter and edit individual member details. -->
             <VBox spacing="16" styleClass="stat-card">
 
                 <Label text="Member Details"
@@ -72,6 +81,7 @@
 
                 <GridPane hgap="18" vgap="14">
 
+                    <!-- Defines the four-column layout of the member form. -->
                     <columnConstraints>
                         <ColumnConstraints percentWidth="15"/>
                         <ColumnConstraints percentWidth="35"/>
@@ -122,6 +132,7 @@
 
                 </GridPane>
 
+                <!-- Buttons connect the form to the member management methods. -->
                 <HBox spacing="10">
 
                     <Button text="Add Member"
@@ -144,6 +155,7 @@
 
             </VBox>
 
+            <!-- Displays registered members and provides search functionality. -->
             <VBox spacing="15" styleClass="stat-card"
                   VBox.vgrow="ALWAYS">
 
@@ -167,6 +179,7 @@
 
                 </HBox>
 
+                <!-- Each column displays a different member property. -->
                 <TableView fx:id="tableMembers" VBox.vgrow="ALWAYS">
                     <columns>
 

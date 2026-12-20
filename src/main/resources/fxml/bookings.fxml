@@ -17,6 +17,7 @@
             prefWidth="1200" prefHeight="750"
             stylesheets="@../css/style.css">
 
+    <!-- Sidebar containing navigation buttons for the different screens. -->
     <left>
         <VBox spacing="12" prefWidth="220" styleClass="sidebar">
             <Label text="GYMFLOW" styleClass="brand"/>
@@ -35,11 +36,13 @@
     <center>
         <VBox spacing="25" styleClass="dashboard-content">
 
+            <!-- Page heading and short description. -->
             <VBox spacing="6">
                 <Label text="Booking Management" styleClass="page-title"/>
                 <Label text="Manage and track fitness class bookings" styleClass="page-subtitle"/>
             </VBox>
 
+            <!-- Form used to create a new booking. -->
             <VBox spacing="18" styleClass="stat-card">
                 <Label text="Create a Booking" styleClass="section-title"/>
 
@@ -56,6 +59,7 @@
                     <TextField fx:id="txtBookingDate" promptText="DD-MM-YYYY (optional)" styleClass="dark-input" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
                 </GridPane>
 
+                <!-- Buttons for adding, cancelling and clearing bookings. -->
                 <HBox spacing="10">
                     <Button text="Add Booking" onAction="#handleAddBooking" styleClass="primary-button"/>
                     <Button text="Cancel Selected" onAction="#handleDeleteBooking" styleClass="danger-button"/>
@@ -63,6 +67,7 @@
                 </HBox>
             </VBox>
 
+            <!-- Displays saved bookings and provides search controls. -->
             <VBox spacing="15" styleClass="stat-card" VBox.vgrow="ALWAYS">
                 <HBox alignment="CENTER_LEFT" spacing="12">
                     <Label text="Booking Records" styleClass="section-title"/>
@@ -73,6 +78,7 @@
                     <Button text="Show All" onAction="#handleShowAll" styleClass="secondary-button"/>
                 </HBox>
 
+                <!-- Table showing the booking information. -->
                 <TableView fx:id="bookingTable" VBox.vgrow="ALWAYS">
                     <columns>
                         <TableColumn fx:id="colBookingId" text="Booking ID" prefWidth="150"/>

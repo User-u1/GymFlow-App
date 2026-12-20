@@ -24,6 +24,10 @@ import javafx.beans.property.SimpleStringProperty;
 import java.io.IOException;
 import java.time.LocalDate;
 
+/**
+ * Controls the dashboard screen and displays an overview of gym activity.
+ * Retrieves information from the repositories and updates the dashboard.
+ */
 public class DashboardController {
 
         @FXML
@@ -50,11 +54,16 @@ public class DashboardController {
         @FXML
         private TableColumn<FitnessClass, String> colAvailableSpaces;
 
+        // Repository objects provide access to the stored application data.
         private MemberRepository memberRepository = new MemberRepository();
         private FitnessClassRepository classRepository = new FitnessClassRepository();
         private BookingRepository bookingRepository = new BookingRepository();
         private TrainerRepository trainerRepository = new TrainerRepository();
 
+        /**
+         * Initialises the dashboard table and loads the latest information.
+         * Each column is connected to the relevant fitness class data.
+         */
         @FXML
         public void initialize() {
 
@@ -62,10 +71,12 @@ public class DashboardController {
                                 cell -> new SimpleStringProperty(
                                                 cell.getValue().getClassName()));
 
+                // Finds the trainer's name using the trainer ID stored in the class.
                 colTrainer.setCellValueFactory(
                                 cell -> new SimpleStringProperty(
                                                 getTrainerName(cell.getValue().getTrainerId())));
 
+                // Formats the class date before displaying it.
                 colDate.setCellValueFactory(
                                 cell -> new SimpleStringProperty(
                                                 DateUtil.formatDate(cell.getValue().getDate())));
@@ -77,8 +88,10 @@ public class DashboardController {
                 loadDashboard();
         }
 
+        // Loads the dashboard statistics and upcoming fitness classes.
         private void loadDashboard() {
 
+                // Updates the total number of registered members and bookings.
                 lblTotalMembers.setText(
                                 String.valueOf(memberRepository.getAllMembers().size()));
 
@@ -87,6 +100,7 @@ public class DashboardController {
 
                 ObservableList<FitnessClass> upcomingClasses = FXCollections.observableArrayList();
 
+                // Only classes scheduled for today or a future date are displayed.
                 for (FitnessClass fitnessClass : classRepository.getAllClasses()) {
 
                         try {
@@ -97,18 +111,24 @@ public class DashboardController {
                                 }
 
                         } catch (IllegalArgumentException e) {
+                                // Skips classes with invalid dates instead of stopping the dashboard.
                                 System.out.println(
                                                 "Skipping class with invalid date: "
                                                                 + fitnessClass.getClassId());
                         }
                 }
 
+                // Updates the upcoming class count and table.
                 lblUpcomingClasses.setText(
                                 String.valueOf(upcomingClasses.size()));
 
                 tableUpcomingClasses.setItems(upcomingClasses);
         }
 
+        /**
+         * Finds a trainer's name using their ID.
+         * Returns "Unknown" if no matching trainer is found.
+         */
         private String getTrainerName(int trainerId) {
 
                 for (Trainer trainer : trainerRepository.getAllTrainers()) {
@@ -120,6 +140,10 @@ public class DashboardController {
                 return "Unknown";
         }
 
+        /**
+         * Calculates how many spaces remain in a fitness class by comparing its
+         * capacity with the number of bookings.
+         */
         private int getAvailableSpaces(FitnessClass fitnessClass) {
 
                 int totalBookings = 0;
@@ -135,6 +159,8 @@ public class DashboardController {
                                 0,
                                 fitnessClass.getCapacity() - totalBookings);
         }
+
+        // Navigation methods load the selected section of the application.
 
         @FXML
         private void handleMembers(ActionEvent event) throws IOException {
@@ -171,6 +197,7 @@ public class DashboardController {
                 loadScreen(event, "/fxml/reports.fxml");
         }
 
+        // Loads an FXML screen and displays it in the current application window.
         private void loadScreen(ActionEvent event, String path)
                         throws IOException {
 

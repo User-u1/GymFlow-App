@@ -11,6 +11,10 @@ import javafx.scene.control.*;
 import javafx.event.ActionEvent;
 import java.io.IOException;
 
+/**
+ * Controls the members screen and handles user interactions.
+ * Uses MemberService to manage member information.
+ */
 public class MemberController {
 
     @FXML
@@ -44,14 +48,17 @@ public class MemberController {
 
     private MemberService memberService = new MemberService();
 
+    // Stores the members displayed in the table.
     private ObservableList<Member> memberList = FXCollections.observableArrayList();
 
     @FXML
     public void initialize() {
 
+        // Provides the available membership types in the selection box.
         cmbMembership.setItems(FXCollections.observableArrayList(
                 "Monthly", "Annual", "Student"));
 
+        // Connects each table column to the corresponding Member property.
         colMemberId.setCellValueFactory(
                 cell -> new javafx.beans.property.SimpleObjectProperty<>(
                         cell.getValue().getMemberId()));
@@ -72,10 +79,12 @@ public class MemberController {
                 cell -> new javafx.beans.property.SimpleStringProperty(
                         cell.getValue().getMembershipType()));
 
+        // Converts stored dates into the application's display format.
         colJoinDate.setCellValueFactory(
                 cell -> new javafx.beans.property.SimpleStringProperty(
                         DateUtil.formatDate(cell.getValue().getJoinDate())));
 
+        // Loads existing members when the screen opens.
         memberList.setAll(memberService.getAllMembers());
         tableMembers.setItems(memberList);
     }
@@ -86,6 +95,7 @@ public class MemberController {
         try {
             int id = Integer.parseInt(txtMemberId.getText());
 
+            // Creates a new member using the information entered in the form.
             Member member = new Member(
                     id,
                     txtName.getText(),
@@ -94,6 +104,7 @@ public class MemberController {
                     cmbMembership.getValue(),
                     DateUtil.formatToday());
 
+            // Saves the member and refreshes the table.
             memberService.addMember(member);
             memberList.setAll(memberService.getAllMembers());
 
@@ -116,6 +127,7 @@ public class MemberController {
 
             Member existingMember = null;
 
+            // Finds the existing member so their original join date can be preserved.
             for (Member member : memberService.getAllMembers()) {
                 if (member.getMemberId() == id) {
                     existingMember = member;
@@ -128,6 +140,7 @@ public class MemberController {
                 return;
             }
 
+            // Creates an updated member while keeping the original join date.
             Member member = new Member(
                     id,
                     txtName.getText(),
@@ -156,6 +169,7 @@ public class MemberController {
         try {
             int id = Integer.parseInt(txtMemberId.getText());
 
+            // Deletes the member using the ID entered in the form.
             memberService.deleteMember(id);
             memberList.setAll(memberService.getAllMembers());
 
@@ -186,6 +200,7 @@ public class MemberController {
 
         ObservableList<Member> results = FXCollections.observableArrayList();
 
+        // Searches members by name or email address.
         for (Member member : memberService.getAllMembers()) {
             if (member.getName().toLowerCase().contains(searchText)
                     || member.getEmail().toLowerCase().contains(searchText)) {
@@ -201,6 +216,8 @@ public class MemberController {
         tableMembers.setItems(memberList);
         txtSearch.clear();
     }
+
+    // Navigation methods open the different sections of GymFlow.
 
     @FXML
     private void handleDashboard(ActionEvent event) throws IOException {
@@ -237,6 +254,7 @@ public class MemberController {
         NavigationUtil.navigate(event, "/fxml/reports.fxml");
     }
 
+    // Displays a message to the user using a JavaFX alert window.
     private void showMessage(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle(title);

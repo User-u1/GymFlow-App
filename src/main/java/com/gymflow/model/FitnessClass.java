@@ -1,5 +1,9 @@
 package com.gymflow.model;
 
+/**
+ * Represents a fitness class available at the gym.
+ * Stores the class details, assigned trainer and maximum capacity.
+ */
 public class FitnessClass {
 
     private int classId;
@@ -10,6 +14,7 @@ public class FitnessClass {
     private int capacity;
     private String description;
 
+    // Creates a fitness class with all its main details.
     public FitnessClass(int classId, String className, int trainerId,
             String date, String time, int capacity,
             String description) {
@@ -75,6 +80,7 @@ public class FitnessClass {
         this.description = description;
     }
 
+    // Returns the class ID, name and date for display.
     @Override
     public String toString() {
         return classId + " - " + className + " (" + date + ")";

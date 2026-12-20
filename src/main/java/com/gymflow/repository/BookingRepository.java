@@ -9,35 +9,34 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 
+/**
+ * Handles the storage and retrieval of booking records.
+ * Booking information is saved in a text file so it can be loaded again when
+ * the application is restarted.
+ */
 public class BookingRepository {
 
     private ArrayList<Booking> bookings;
     private final String filePath = "data/bookings.txt";
 
+    // Creates the booking list and loads any saved records.
     public BookingRepository() {
         bookings = new ArrayList<>();
         loadBookings();
     }
 
+    // Returns all bookings currently stored in the application.
     public ArrayList<Booking> getAllBookings() {
         return bookings;
     }
 
+    // Adds a booking to the list and saves the updated data.
     public void addBooking(Booking booking) {
         bookings.add(booking);
         saveBookings();
     }
 
-    public void updateBooking(Booking updatedBooking) {
-        for (int i = 0; i < bookings.size(); i++) {
-            if (bookings.get(i).getBookingId() == updatedBooking.getBookingId()) {
-                bookings.set(i, updatedBooking);
-                saveBookings();
-                return;
-            }
-        }
-    }
-
+    // Removes a booking using its ID and saves the updated list.
     public void deleteBooking(int bookingId) {
         for (int i = 0; i < bookings.size(); i++) {
             if (bookings.get(i).getBookingId() == bookingId) {
@@ -48,6 +47,11 @@ public class BookingRepository {
         }
     }
 
+    /**
+     * Writes all bookings to the text file.
+     * Each booking is stored on a separate line, with its fields separated by the |
+     * character.
+     */
     private void saveBookings() {
 
         File file = new File(filePath);
@@ -76,6 +80,10 @@ public class BookingRepository {
         }
     }
 
+    /**
+     * Reads saved bookings from the text file and adds them
+     * to the application list. Invalid records are skipped.
+     */
     private void loadBookings() {
 
         File file = new File(filePath);

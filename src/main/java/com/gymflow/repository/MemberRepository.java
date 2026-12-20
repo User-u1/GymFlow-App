@@ -9,25 +9,37 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 
+/**
+ * Handles the storage and retrieval of member records.
+ * Member information is saved in a text file so it can be loaded again when the
+ * application is restarted.
+ */
 public class MemberRepository {
 
     private ArrayList<Member> members = new ArrayList<>();
 
     private final String filePath = "data/members.txt";
 
+    // Loads the saved members when the repository is created.
     public MemberRepository() {
         loadMembers();
     }
 
+    // Adds a new member to the list and saves the updated data.
     public void addMember(Member member) {
         members.add(member);
         saveMembers();
     }
 
+    // Returns all members currently stored in the application.
     public ArrayList<Member> getAllMembers() {
         return members;
     }
 
+    /**
+     * Searches for a member using their ID.
+     * Returns null if no matching member is found.
+     */
     public Member findMemberById(int memberId) {
         for (Member member : members) {
             if (member.getMemberId() == memberId) {
@@ -38,6 +50,10 @@ public class MemberRepository {
         return null;
     }
 
+    /**
+     * Finds a member by their ID, replaces their details and saves the updated
+     * information.
+     */
     public void updateMember(Member updatedMember) {
         for (int i = 0; i < members.size(); i++) {
             if (members.get(i).getMemberId() == updatedMember.getMemberId()) {
@@ -48,6 +64,7 @@ public class MemberRepository {
         }
     }
 
+    // Removes a member using their ID and saves the updated list.
     public void deleteMember(int memberId) {
         for (int i = 0; i < members.size(); i++) {
             if (members.get(i).getMemberId() == memberId) {
@@ -58,6 +75,11 @@ public class MemberRepository {
         }
     }
 
+    /**
+     * Writes all members to the text file.
+     * Each member is stored on a separate line, with their details separated by the
+     * | character.
+     */
     private void saveMembers() {
 
         File file = new File(filePath);
@@ -88,6 +110,10 @@ public class MemberRepository {
         }
     }
 
+    /**
+     * Reads saved members from the text file and adds them to the application list.
+     * Invalid records are skipped.
+     */
     private void loadMembers() {
 
         File file = new File(filePath);

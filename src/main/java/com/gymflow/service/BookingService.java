@@ -10,22 +10,36 @@ import com.gymflow.util.ValidationUtil;
 import com.gymflow.util.DateUtil;
 import java.util.ArrayList;
 
+/**
+ * Handles the main booking operations and checks that bookings follow the gym's
+ * rules before they are saved.
+ */
 public class BookingService {
 
     private BookingRepository bookingRepository;
     private MemberRepository memberRepository;
     private FitnessClassRepository classRepository;
 
+    /**
+     * Creates the repositories needed to manage bookings, members and fitness
+     * classes.
+     */
     public BookingService() {
         bookingRepository = new BookingRepository();
         memberRepository = new MemberRepository();
         classRepository = new FitnessClassRepository();
     }
 
+    // Returns all bookings stored in the booking repository.
     public ArrayList<Booking> getAllBookings() {
         return bookingRepository.getAllBookings();
     }
 
+    /**
+     * Checks the booking details before adding a new booking.
+     * This includes checking the ID, date, member, class, duplicate bookings and
+     * available class capacity.
+     */
     public void addBooking(Booking booking) {
 
         if (booking == null) {
@@ -54,6 +68,7 @@ public class BookingService {
             }
         }
 
+        // Checks that the member selected for the booking exists.
         boolean memberExists = false;
 
         for (Member member : memberRepository.getAllMembers()) {
@@ -67,6 +82,7 @@ public class BookingService {
             throw new IllegalArgumentException("Selected member does not exist.");
         }
 
+        // Finds the selected fitness class and checks that it exists.
         FitnessClass selectedClass = null;
 
         for (FitnessClass fitnessClass : classRepository.getAllClasses()) {
@@ -80,6 +96,7 @@ public class BookingService {
             throw new IllegalArgumentException("Selected class does not exist.");
         }
 
+        // Counts existing bookings to make sure the class is not full.
         int bookingCount = 0;
 
         for (Booking existingBooking : bookingRepository.getAllBookings()) {
@@ -95,6 +112,7 @@ public class BookingService {
         bookingRepository.addBooking(booking);
     }
 
+    // Checks that a booking exists before removing it.
     public void deleteBooking(int bookingId) {
 
         boolean bookingExists = false;

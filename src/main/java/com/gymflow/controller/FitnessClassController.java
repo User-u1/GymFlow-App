@@ -14,6 +14,10 @@ import javafx.event.ActionEvent;
 import java.io.IOException;
 import java.util.ArrayList;
 
+/**
+ * Controls the fitness classes screen and handles user interactions.
+ * Connects the JavaFX interface with the fitness class service.
+ */
 public class FitnessClassController {
 
     @FXML
@@ -52,14 +56,17 @@ public class FitnessClassController {
     private FitnessClassService classService = new FitnessClassService();
     private TrainerRepository trainerRepository = new TrainerRepository();
 
+    // Stores the fitness classes displayed in the table.
     private ObservableList<FitnessClass> classList = FXCollections.observableArrayList();
 
     @FXML
     public void initialize() {
 
+        // Loads the available trainers into the selection box.
         ArrayList<Trainer> trainers = trainerRepository.getAllTrainers();
         cmbTrainer.setItems(FXCollections.observableArrayList(trainers));
 
+        // Connects each table column to the corresponding fitness class property.
         colClassId.setCellValueFactory(
                 cell -> new javafx.beans.property.SimpleObjectProperty<>(
                         cell.getValue().getClassId()));
@@ -72,6 +79,7 @@ public class FitnessClassController {
                 cell -> new javafx.beans.property.SimpleObjectProperty<>(
                         cell.getValue().getTrainerId()));
 
+        // Formats dates before displaying them in the table.
         colDate.setCellValueFactory(
                 cell -> new javafx.beans.property.SimpleStringProperty(
                         DateUtil.formatDate(cell.getValue().getDate())));
@@ -84,6 +92,7 @@ public class FitnessClassController {
                 cell -> new javafx.beans.property.SimpleObjectProperty<>(
                         cell.getValue().getCapacity()));
 
+        // Loads the existing fitness classes into the table.
         classList.setAll(classService.getAllClasses());
         tableClasses.setItems(classList);
     }
@@ -97,6 +106,7 @@ public class FitnessClassController {
 
             Trainer trainer = cmbTrainer.getValue();
 
+            // A trainer must be selected before creating a class.
             if (trainer == null) {
                 showMessage("Error", "Please select a trainer.");
                 return;
@@ -111,6 +121,7 @@ public class FitnessClassController {
                     capacity,
                     txtDescription.getText());
 
+            // Sends the new class to the service for processing and storage.
             classService.addClass(fitnessClass);
             classList.setAll(classService.getAllClasses());
 
@@ -134,6 +145,7 @@ public class FitnessClassController {
 
             Trainer trainer = cmbTrainer.getValue();
 
+            // A trainer must be selected before updating a class.
             if (trainer == null) {
                 showMessage("Error", "Please select a trainer.");
                 return;
@@ -148,6 +160,7 @@ public class FitnessClassController {
                     capacity,
                     txtDescription.getText());
 
+            // Updates the selected class through the service.
             classService.updateClass(fitnessClass);
             classList.setAll(classService.getAllClasses());
 
@@ -168,6 +181,7 @@ public class FitnessClassController {
         try {
             int id = Integer.parseInt(txtClassId.getText());
 
+            // Deletes the class using the ID entered in the form.
             classService.deleteClass(id);
             classList.setAll(classService.getAllClasses());
 
@@ -200,6 +214,7 @@ public class FitnessClassController {
 
         ObservableList<FitnessClass> results = FXCollections.observableArrayList();
 
+        // Checks each class name to find matches with the search text.
         for (FitnessClass fitnessClass : classService.getAllClasses()) {
 
             if (fitnessClass.getClassName().toLowerCase().contains(searchText)) {
@@ -215,6 +230,8 @@ public class FitnessClassController {
         tableClasses.setItems(classList);
         txtSearch.clear();
     }
+
+    // Navigation methods switch between the different application screens.
 
     @FXML
     private void handleDashboard(ActionEvent event) throws IOException {
@@ -251,6 +268,7 @@ public class FitnessClassController {
         NavigationUtil.navigate(event, "/fxml/reports.fxml");
     }
 
+    // Displays an information or error message in a JavaFX alert window.
     private void showMessage(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle(title);

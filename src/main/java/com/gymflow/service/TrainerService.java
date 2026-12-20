@@ -7,16 +7,30 @@ import com.gymflow.repository.FitnessClassRepository;
 import com.gymflow.util.ValidationUtil;
 import java.util.ArrayList;
 
+/**
+ * Handles the main operations for managing gym trainers.
+ * Checks trainer information before allowing records to be added, updated or
+ * deleted.
+ */
 public class TrainerService {
 
     private TrainerRepository trainerRepository;
     private FitnessClassRepository fitnessClassRepository;
 
+    /**
+     * Creates the repositories needed to manage trainers and check their assigned
+     * fitness classes.
+     */
     public TrainerService() {
         trainerRepository = new TrainerRepository();
         fitnessClassRepository = new FitnessClassRepository();
     }
 
+    /**
+     * Validates the trainer details before adding a new trainer.
+     * Checks that the ID is unique and that the name and email have been entered
+     * correctly.
+     */
     public void addTrainer(Trainer trainer) {
 
         if (trainer == null) {
@@ -42,10 +56,15 @@ public class TrainerService {
         trainerRepository.addTrainer(trainer);
     }
 
+    // Returns all trainers currently stored in the repository.
     public ArrayList<Trainer> getAllTrainers() {
         return trainerRepository.getAllTrainers();
     }
 
+    /**
+     * Validates the updated trainer details before saving them.
+     * Checks that the trainer exists and that the required information is valid.
+     */
     public void updateTrainer(Trainer trainer) {
 
         if (trainer == null) {
@@ -71,6 +90,11 @@ public class TrainerService {
         trainerRepository.updateTrainer(trainer);
     }
 
+    /**
+     * Checks whether a trainer can be deleted.
+     * A trainer cannot be removed while they are assigned to an existing fitness
+     * class.
+     */
     public void deleteTrainer(int trainerId) {
 
         if (trainerId <= 0) {
@@ -81,6 +105,7 @@ public class TrainerService {
             throw new IllegalArgumentException("Trainer not found");
         }
 
+        // Checks whether the trainer is assigned to any fitness class.
         for (FitnessClass fitnessClass : fitnessClassRepository.getAllClasses()) {
             if (fitnessClass.getTrainerId() == trainerId) {
                 throw new IllegalArgumentException(

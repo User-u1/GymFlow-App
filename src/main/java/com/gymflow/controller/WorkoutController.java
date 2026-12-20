@@ -16,6 +16,10 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import java.io.IOException;
 
+/**
+ * Controls the workouts screen and handles user interactions.
+ * Uses WorkoutService to manage strength and cardio workouts.
+ */
 public class WorkoutController {
 
     @FXML
@@ -69,35 +73,42 @@ public class WorkoutController {
         memberRepository = new MemberRepository();
         workoutList = FXCollections.observableArrayList();
 
+        // Provides the available workout types in the selection box.
         cmbWorkoutType.setItems(FXCollections.observableArrayList(
                 "Strength", "Cardio"));
 
+        // Loads registered members so a workout can be linked to a member.
         cmbMember.setItems(FXCollections.observableArrayList(
                 memberRepository.getAllMembers()));
 
+        // Connects each table column to the corresponding workout property.
         colWorkoutId.setCellValueFactory(data -> new javafx.beans.property.SimpleIntegerProperty(
                 data.getValue().getWorkoutId()).asObject());
 
         colMemberId.setCellValueFactory(data -> new javafx.beans.property.SimpleIntegerProperty(
                 data.getValue().getMemberId()).asObject());
 
+        // Formats workout dates before displaying them in the table.
         colDate.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(
                 DateUtil.formatDate(data.getValue().getDate())));
 
         colDuration.setCellValueFactory(data -> new javafx.beans.property.SimpleIntegerProperty(
                 data.getValue().getDuration()).asObject());
 
+        // Identifies the workout type using the object's actual subclass.
         colType.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(
                 data.getValue() instanceof StrengthWorkout
                         ? "Strength"
                         : "Cardio"));
 
+        // Uses polymorphism to retrieve the details of each workout type.
         colDetails.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(
                 data.getValue().getWorkoutDetails()));
 
         loadWorkouts();
     }
 
+    // Retrieves all workouts and displays them in the table.
     private void loadWorkouts() {
         workoutList.setAll(workoutService.getAllWorkouts());
         workoutTable.setItems(workoutList);
@@ -118,6 +129,7 @@ public class WorkoutController {
 
             Workout workout;
 
+            // Creates the appropriate subclass based on the selected workout type.
             if (cmbWorkoutType.getValue().equals("Strength")) {
                 workout = new StrengthWorkout(
                         workoutId,
@@ -138,6 +150,7 @@ public class WorkoutController {
                         Double.parseDouble(txtDistance.getText()));
             }
 
+            // Saves the workout and refreshes the table.
             workoutService.addWorkout(workout);
             loadWorkouts();
             handleClearWorkout();
@@ -165,6 +178,7 @@ public class WorkoutController {
 
             Workout workout;
 
+            // Creates the updated object according to the selected workout type.
             if (cmbWorkoutType.getValue().equals("Strength")) {
                 workout = new StrengthWorkout(
                         workoutId, memberId, date, duration,
@@ -179,6 +193,7 @@ public class WorkoutController {
                         Double.parseDouble(txtDistance.getText()));
             }
 
+            // Updates the workout and refreshes the displayed data.
             workoutService.updateWorkout(workout);
             loadWorkouts();
             handleClearWorkout();
@@ -196,6 +211,7 @@ public class WorkoutController {
         try {
             int workoutId = Integer.parseInt(txtWorkoutId.getText());
 
+            // Deletes the workout using its ID.
             workoutService.deleteWorkout(workoutId);
             loadWorkouts();
             handleClearWorkout();
@@ -216,10 +232,12 @@ public class WorkoutController {
             return;
         }
 
+        // Loads the selected workout's common information into the form.
         txtWorkoutId.setText(String.valueOf(workout.getWorkoutId()));
         txtDate.setText(DateUtil.formatDate(workout.getDate()));
         txtDuration.setText(String.valueOf(workout.getDuration()));
 
+        // Selects the member associated with the workout.
         for (Member member : cmbMember.getItems()) {
             if (member.getMemberId() == workout.getMemberId()) {
                 cmbMember.setValue(member);
@@ -227,6 +245,7 @@ public class WorkoutController {
             }
         }
 
+        // Loads the fields specific to a strength workout.
         if (workout instanceof StrengthWorkout) {
             StrengthWorkout strength = (StrengthWorkout) workout;
 
@@ -239,6 +258,7 @@ public class WorkoutController {
             txtActivityType.clear();
             txtDistance.clear();
 
+            // Loads the fields specific to a cardio workout.
         } else if (workout instanceof CardioWorkout) {
             CardioWorkout cardio = (CardioWorkout) workout;
 
@@ -264,6 +284,7 @@ public class WorkoutController {
 
         ObservableList<Workout> results = FXCollections.observableArrayList();
 
+        // Searches by workout ID, member ID or workout details.
         for (Workout workout : workoutService.getAllWorkouts()) {
             if (String.valueOf(workout.getWorkoutId()).contains(search)
                     || String.valueOf(workout.getMemberId()).contains(search)
@@ -283,6 +304,7 @@ public class WorkoutController {
 
     @FXML
     private void handleClearWorkout() {
+        // Clears all workout input fields and selections.
         txtWorkoutId.clear();
         txtDate.clear();
         txtDuration.clear();
@@ -297,6 +319,8 @@ public class WorkoutController {
         cmbWorkoutType.setValue(null);
         workoutTable.getSelectionModel().clearSelection();
     }
+
+    // Navigation methods switch between the different application screens.
 
     @FXML
     private void handleDashboard(ActionEvent event) throws IOException {
@@ -333,6 +357,7 @@ public class WorkoutController {
         NavigationUtil.navigate(event, "/fxml/reports.fxml");
     }
 
+    // Displays a message to the user using a JavaFX alert window.
     private void showAlert(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle(title);

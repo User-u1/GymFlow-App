@@ -10,6 +10,7 @@
             prefHeight="700"
             stylesheets="@../css/style.css">
 
+    <!-- Sidebar navigation for the main application screens. -->
     <left>
         <VBox prefWidth="220" spacing="15" styleClass="sidebar">
 
@@ -57,6 +58,7 @@
     <center>
         <VBox spacing="22" styleClass="dashboard-content">
 
+            <!-- Page heading and description. -->
             <VBox spacing="7">
                 <Label text="Fitness Class Management"
                        styleClass="page-title"/>
@@ -65,6 +67,7 @@
                        styleClass="page-subtitle"/>
             </VBox>
 
+            <!-- Form for entering and updating fitness class details. -->
             <VBox spacing="16" styleClass="stat-card">
 
                 <Label text="Fitness Class Details"
@@ -140,6 +143,7 @@
 
                 </GridPane>
 
+                <!-- Buttons for managing fitness classes. -->
                 <HBox spacing="10">
 
                     <Button text="Add Class"
@@ -162,6 +166,7 @@
 
             </VBox>
 
+            <!-- Search area and table containing scheduled classes. -->
             <VBox spacing="15" styleClass="stat-card"
                   VBox.vgrow="ALWAYS">
 
@@ -185,6 +190,7 @@
 
                 </HBox>
 
+                <!-- Displays the fitness classes and their main details. -->
                 <TableView fx:id="tableClasses" VBox.vgrow="ALWAYS">
 
                     <columns>

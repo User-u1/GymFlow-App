@@ -1,5 +1,9 @@
 package com.gymflow.model;
 
+/**
+ * Represents a gym trainer and stores their personal
+ * and professional information.
+ */
 public class Trainer {
 
     private int trainerId;
@@ -9,6 +13,7 @@ public class Trainer {
     private String specialisation;
     private String hireDate;
 
+    // Creates a trainer using their ID and personal details.
     public Trainer(int trainerId, String name, String email,
             String phone, String specialisation, String hireDate) {
 
@@ -64,6 +69,7 @@ public class Trainer {
         this.hireDate = hireDate;
     }
 
+    // Returns the trainer ID, name and specialisation for display.
     @Override
     public String toString() {
         return trainerId + " - " + name + " (" + specialisation + ")";

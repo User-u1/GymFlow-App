@@ -1,5 +1,9 @@
 package com.gymflow.model;
 
+/**
+ * Represents a strength training workout.
+ * Extends Workout by adding exercise-specific information.
+ */
 public class StrengthWorkout extends Workout {
 
     private String exerciseName;
@@ -7,6 +11,10 @@ public class StrengthWorkout extends Workout {
     private int repetitions;
     private double weight;
 
+    /**
+     * Creates a strength workout with its exercise details and the common
+     * information inherited from Workout.
+     */
     public StrengthWorkout(int workoutId, int memberId, String date, int duration,
             String exerciseName, int sets, int repetitions, double weight) {
 
@@ -34,6 +42,7 @@ public class StrengthWorkout extends Workout {
         return weight;
     }
 
+    // Returns the strength workout details as a readable string.
     @Override
     public String getWorkoutDetails() {
         return exerciseName + " - " + sets + " sets x " + repetitions

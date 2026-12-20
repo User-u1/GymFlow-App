@@ -10,20 +10,34 @@ import com.gymflow.util.ValidationUtil;
 import com.gymflow.util.DateUtil;
 import java.util.ArrayList;
 
+/**
+ * Handles the main operations for managing workouts.
+ * Checks workout information before allowing records to be added, updated or
+ * deleted.
+ */
 public class WorkoutService {
 
     private WorkoutRepository workoutRepository;
     private MemberRepository memberRepository;
 
+    /**
+     * Creates the repositories needed to manage workouts and check the members
+     * assigned to them.
+     */
     public WorkoutService() {
         workoutRepository = new WorkoutRepository();
         memberRepository = new MemberRepository();
     }
 
+    // Returns all workouts currently stored in the repository.
     public ArrayList<Workout> getAllWorkouts() {
         return workoutRepository.getAllWorkouts();
     }
 
+    /**
+     * Validates the workout details and checks that its ID is unique before adding
+     * it to the repository.
+     */
     public void addWorkout(Workout workout) throws Exception {
 
         validateWorkout(workout);
@@ -37,6 +51,10 @@ public class WorkoutService {
         workoutRepository.addWorkout(workout);
     }
 
+    /**
+     * Checks the updated workout details and confirms that the workout already
+     * exists before saving the changes.
+     */
     public void updateWorkout(Workout workout) throws Exception {
 
         validateWorkout(workout);
@@ -57,6 +75,7 @@ public class WorkoutService {
         workoutRepository.updateWorkout(workout);
     }
 
+    // Checks that a workout exists before removing it.
     public void deleteWorkout(int workoutId) throws Exception {
 
         boolean found = false;
@@ -75,6 +94,10 @@ public class WorkoutService {
         workoutRepository.deleteWorkout(workoutId);
     }
 
+    /**
+     * Checks the common workout details and then validates the fields specific to
+     * the workout's type.
+     */
     private void validateWorkout(Workout workout) {
 
         if (workout == null) {
@@ -99,6 +122,7 @@ public class WorkoutService {
             throw new IllegalArgumentException("Workout duration must be greater than zero.");
         }
 
+        // Checks the additional details for a strength workout.
         if (workout instanceof StrengthWorkout) {
 
             StrengthWorkout strength = (StrengthWorkout) workout;
@@ -110,6 +134,7 @@ public class WorkoutService {
                 throw new IllegalArgumentException("Please enter valid strength workout details.");
             }
 
+        // Checks the additional details for a cardio workout.
         } else if (workout instanceof CardioWorkout) {
 
             CardioWorkout cardio = (CardioWorkout) workout;
@@ -124,6 +149,7 @@ public class WorkoutService {
         }
     }
 
+    // Checks whether a member with the given ID exists.
     private boolean memberExists(int memberId) {
 
         for (Member member : memberRepository.getAllMembers()) {

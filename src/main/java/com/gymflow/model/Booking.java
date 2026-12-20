@@ -1,5 +1,9 @@
 package com.gymflow.model;
 
+/**
+ * Represents a booking made by a member for a fitness class.
+ * Stores the IDs of the member and class, along with the booking date.
+ */
 public class Booking {
 
     private int bookingId;
@@ -7,6 +11,7 @@ public class Booking {
     private int classId;
     private String bookingDate;
 
+    // Creates a booking using its ID, member ID, class ID and date.
     public Booking(int bookingId, int memberId, int classId, String bookingDate) {
         this.bookingId = bookingId;
         this.memberId = memberId;
@@ -42,6 +47,7 @@ public class Booking {
         this.bookingDate = bookingDate;
     }
 
+    // Returns a short summary of the booking for display.
     @Override
     public String toString() {
         return bookingId + " - Member " + memberId + " / Class " + classId;

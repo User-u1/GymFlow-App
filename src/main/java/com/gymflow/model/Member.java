@@ -1,5 +1,9 @@
 package com.gymflow.model;
 
+/**
+ * Represents a gym member and stores their personal
+ * and membership information.
+ */
 public class Member {
 
     private int memberId;
@@ -9,6 +13,7 @@ public class Member {
     private String membershipType;
     private String joinDate;
 
+    // Creates a member using their ID and personal details.
     public Member(int memberId, String name, String email,
             String phone, String membershipType, String joinDate) {
 
@@ -64,6 +69,7 @@ public class Member {
         this.joinDate = joinDate;
     }
 
+    // Returns the member ID, name and membership type for display.
     @Override
     public String toString() {
         return memberId + " - " + name + " (" + membershipType + ")";

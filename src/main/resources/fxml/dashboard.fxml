@@ -3,6 +3,11 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
+<!--
+    Main dashboard screen for GymFlow.
+    This is the first screen displayed when the application starts.
+    It provides navigation to the other sections and an overview of the gym's current activity.
+-->
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.gymflow.controller.DashboardController"
@@ -10,6 +15,7 @@
             prefHeight="700"
             stylesheets="@../css/style.css">
 
+    <!-- Sidebar containing the main application navigation. -->
     <left>
         <VBox prefWidth="220" spacing="15" styleClass="sidebar">
 
@@ -18,6 +24,7 @@
 
             <Region prefHeight="15"/>
 
+            <!-- Each navigation button calls its corresponding controller method. -->
             <Button text="Dashboard"
                     maxWidth="Infinity"
                     styleClass="nav-button, nav-button-active"
@@ -53,6 +60,7 @@
                     styleClass="nav-button"
                     onAction="#handleReports"/>
 
+            <!-- Pushes the footer label towards the bottom of the sidebar. -->
             <Region VBox.vgrow="ALWAYS"/>
 
             <Label text="GYMFLOW  |  MANAGEMENT"
@@ -61,6 +69,7 @@
         </VBox>
     </left>
 
+    <!-- Main content area of the dashboard. -->
     <center>
         <VBox spacing="25" styleClass="dashboard-content">
 
@@ -70,6 +79,7 @@
                        styleClass="page-subtitle"/>
             </VBox>
 
+            <!-- Summary cards showing the main gym statistics. -->
             <HBox spacing="18">
 
                 <VBox spacing="12"
@@ -78,6 +88,7 @@
 
                     <Label text="TOTAL MEMBERS" styleClass="stat-label"/>
 
+                    <!-- Updated by the DashboardController. -->
                     <Label fx:id="lblTotalMembers"
                            text="0"
                            styleClass="stat-value"/>
@@ -116,6 +127,7 @@
 
             </HBox>
 
+            <!-- Table displaying information about upcoming fitness classes. -->
             <VBox spacing="15" VBox.vgrow="ALWAYS">
 
                 <VBox spacing="5">

@@ -3,12 +3,18 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
+<!--
+    Reports and statistics screen for GymFlow.
+    Displays an overview of the information stored in the application, including members, 
+    trainers, classes, bookings and workouts.
+-->
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.gymflow.controller.ReportsController"
             prefWidth="1200" prefHeight="750"
             stylesheets="@../css/style.css">
 
+    <!-- Navigation menu used to access the different application screens. -->
     <left>
         <VBox spacing="12" prefWidth="220" styleClass="sidebar">
             <Label text="GYMFLOW" styleClass="brand"/>
@@ -20,6 +26,8 @@
             <Button text="Fitness Classes" onAction="#handleClasses" styleClass="nav-button"/>
             <Button text="Bookings" onAction="#handleBookings" styleClass="nav-button"/>
             <Button text="Workouts" onAction="#handleWorkouts" styleClass="nav-button"/>
+
+            <!-- Reports is the currently selected section. -->
             <Button text="Reports" onAction="#handleReports" styleClass="nav-button, nav-button-active" disable="true"/>
         </VBox>
     </left>
@@ -32,6 +40,7 @@
                 <Label text="Overview of GymFlow activity and records" styleClass="page-subtitle"/>
             </VBox>
 
+            <!-- Summary cards display the total number of records in each section. -->
             <GridPane hgap="18" vgap="18">
 
                 <VBox spacing="12" styleClass="stat-card"
@@ -71,6 +80,7 @@
 
             </GridPane>
 
+            <!-- Separates workout statistics into the two available workout types. -->
             <VBox spacing="20" styleClass="stat-card">
                 <Label text="Workout Breakdown" styleClass="section-title"/>
 
@@ -89,6 +99,7 @@
                 </HBox>
             </VBox>
 
+            <!-- Reloads the displayed statistics through the controller. -->
             <Button text="Refresh Reports"
                     onAction="#handleRefreshReports"
                     styleClass="primary-button"

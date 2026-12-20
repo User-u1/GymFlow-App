@@ -8,6 +8,10 @@ import javafx.event.ActionEvent;
 import javafx.scene.control.Label;
 import java.io.IOException;
 
+/**
+ * Controls the reports screen and displays statistics about GymFlow.
+ * Uses ReportService to retrieve the information shown on the screen.
+ */
 public class ReportsController {
 
     @FXML
@@ -35,10 +39,12 @@ public class ReportsController {
 
     @FXML
     public void initialize() {
+        // Creates the service and loads the initial report data.
         reportService = new ReportService();
         loadReports();
     }
 
+    // Retrieves the latest statistics and updates the labels on the screen.
     private void loadReports() {
         lblTotalMembers.setText(String.valueOf(reportService.getTotalMembers()));
         lblTotalTrainers.setText(String.valueOf(reportService.getTotalTrainers()));
@@ -51,8 +57,11 @@ public class ReportsController {
 
     @FXML
     private void handleRefreshReports() {
+        // Reloads the statistics when the refresh button is pressed.
         loadReports();
     }
+
+    // Navigation methods switch between the different application screens.
 
     @FXML
     private void handleDashboard(ActionEvent event) throws IOException {

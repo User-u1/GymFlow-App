@@ -9,25 +9,37 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 
+/**
+ * Handles the storage and retrieval of fitness class records.
+ * Class information is saved in a text file so it can be loaded again when the
+ * application is restarted.
+ */
 public class FitnessClassRepository {
 
     private ArrayList<FitnessClass> classes = new ArrayList<>();
 
     private final String filePath = "data/classes.txt";
 
+    // Loads the saved fitness classes when the repository is created.
     public FitnessClassRepository() {
         loadClasses();
     }
 
+    // Adds a new fitness class and saves the updated list.
     public void addClass(FitnessClass fitnessClass) {
         classes.add(fitnessClass);
         saveClasses();
     }
 
+    // Returns all fitness classes currently stored.
     public ArrayList<FitnessClass> getAllClasses() {
         return classes;
     }
 
+    /**
+     * Searches for a fitness class using its ID.
+     * Returns null if no matching class is found.
+     */
     public FitnessClass findClassById(int classId) {
 
         for (FitnessClass fitnessClass : classes) {
@@ -39,6 +51,10 @@ public class FitnessClassRepository {
         return null;
     }
 
+    /**
+     * Finds a class by its ID, replaces it with the updated version and saves the
+     * changes.
+     */
     public void updateClass(FitnessClass updatedClass) {
 
         for (int i = 0; i < classes.size(); i++) {
@@ -51,6 +67,7 @@ public class FitnessClassRepository {
         }
     }
 
+    // Removes a fitness class using its ID and saves the changes.
     public void deleteClass(int classId) {
 
         for (int i = 0; i < classes.size(); i++) {
@@ -63,6 +80,11 @@ public class FitnessClassRepository {
         }
     }
 
+    /**
+     * Writes all fitness classes to the text file.
+     * Each class is stored on a separate line, with its fields separated by the |
+     * character.
+     */
     private void saveClasses() {
 
         File file = new File(filePath);
@@ -95,6 +117,10 @@ public class FitnessClassRepository {
         }
     }
 
+    /**
+     * Reads the saved fitness classes from the text file.
+     * Invalid records are skipped so that other records can still load.
+     */
     private void loadClasses() {
 
         File file = new File(filePath);

@@ -9,6 +9,10 @@ import com.gymflow.model.Workout;
 import com.gymflow.model.StrengthWorkout;
 import com.gymflow.model.CardioWorkout;
 
+/**
+ * Provides information used to generate reports about the gym, including
+ * members, trainers, classes, bookings and different types of workouts.
+ */
 public class ReportService {
 
     private MemberRepository memberRepository;
@@ -17,6 +21,7 @@ public class ReportService {
     private BookingRepository bookingRepository;
     private WorkoutRepository workoutRepository;
 
+    // Creates the repositories needed to collect report information.
     public ReportService() {
         memberRepository = new MemberRepository();
         trainerRepository = new TrainerRepository();
@@ -25,26 +30,35 @@ public class ReportService {
         workoutRepository = new WorkoutRepository();
     }
 
+    // Returns the total number of registered members.
     public int getTotalMembers() {
         return memberRepository.getAllMembers().size();
     }
 
+    // Returns the total number of trainers.
     public int getTotalTrainers() {
         return trainerRepository.getAllTrainers().size();
     }
 
+    // Returns the total number of fitness classes.
     public int getTotalClasses() {
         return fitnessClassRepository.getAllClasses().size();
     }
 
+    // Returns the total number of bookings.
     public int getTotalBookings() {
         return bookingRepository.getAllBookings().size();
     }
 
+    // Returns the total number of recorded workouts.
     public int getTotalWorkouts() {
         return workoutRepository.getAllWorkouts().size();
     }
 
+    /**
+     * Counts how many recorded workouts are strength workouts.
+     * Uses instanceof to identify the type of each workout.
+     */
     public int getTotalStrengthWorkouts() {
         int total = 0;
 
@@ -57,6 +71,10 @@ public class ReportService {
         return total;
     }
 
+    /**
+     * Counts how many recorded workouts are cardio workouts.
+     * Uses instanceof to identify the type of each workout.
+     */
     public int getTotalCardioWorkouts() {
         int total = 0;
 

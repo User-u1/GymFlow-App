@@ -3,6 +3,11 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
+<!--
+    Trainer management screen for GymFlow.
+    It allows staff to add, update and delete trainer records.
+    The registered trainers can also be searched and viewed in the table.
+-->
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.gymflow.controller.TrainerController"
@@ -10,6 +15,7 @@
             prefHeight="700"
             stylesheets="@../css/style.css">
 
+    <!-- Sidebar provides navigation between the main application screens. -->
     <left>
         <VBox prefWidth="220" spacing="15" styleClass="sidebar">
 
@@ -26,6 +32,7 @@
                     styleClass="nav-button"
                     onAction="#handleMembers"/>
 
+            <!-- The active screen is highlighted and cannot be selected again. -->
             <Button text="Trainers" maxWidth="Infinity"
                     styleClass="nav-button, nav-button-active"
                     disable="true"/>
@@ -46,6 +53,7 @@
                     styleClass="nav-button"
                     onAction="#handleReports"/>
 
+            <!-- Keeps the footer label at the bottom of the sidebar. -->
             <Region VBox.vgrow="ALWAYS"/>
 
             <Label text="GYMFLOW  |  MANAGEMENT"
@@ -65,6 +73,7 @@
                        styleClass="page-subtitle"/>
             </VBox>
 
+            <!-- Form for entering the details of a trainer. -->
             <VBox spacing="16" styleClass="stat-card">
 
                 <Label text="Trainer Details"
@@ -72,6 +81,7 @@
 
                 <GridPane hgap="18" vgap="14">
 
+                    <!-- Column widths keep the labels and input fields aligned. -->
                     <columnConstraints>
                         <ColumnConstraints percentWidth="15"/>
                         <ColumnConstraints percentWidth="35"/>
@@ -122,6 +132,7 @@
 
                 </GridPane>
 
+                <!-- These buttons perform the available trainer record operations. -->
                 <HBox spacing="10">
 
                     <Button text="Add Trainer"
@@ -144,6 +155,7 @@
 
             </VBox>
 
+            <!-- Table and search controls for viewing existing trainers. -->
             <VBox spacing="15" styleClass="stat-card"
                   VBox.vgrow="ALWAYS">
 
@@ -167,6 +179,7 @@
 
                 </HBox>
 
+                <!-- Each column displays a specific piece of trainer information. -->
                 <TableView fx:id="tableTrainers" VBox.vgrow="ALWAYS">
                     <columns>
 

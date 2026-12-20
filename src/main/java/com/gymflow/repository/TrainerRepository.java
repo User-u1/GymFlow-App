@@ -9,25 +9,37 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 
+/**
+ * Handles the storage and retrieval of trainer records.
+ * Trainer information is saved in a text file so it can be loaded again when
+ * the application is restarted.
+ */
 public class TrainerRepository {
 
     private ArrayList<Trainer> trainers = new ArrayList<>();
 
     private final String filePath = "data/trainers.txt";
 
+    // Loads the saved trainers when the repository is created.
     public TrainerRepository() {
         loadTrainers();
     }
 
+    // Adds a new trainer to the list and saves the updated data.
     public void addTrainer(Trainer trainer) {
         trainers.add(trainer);
         saveTrainers();
     }
 
+    // Returns all trainers currently stored in the application.
     public ArrayList<Trainer> getAllTrainers() {
         return trainers;
     }
 
+    /**
+     * Searches for a trainer using their ID.
+     * Returns null if no matching trainer is found.
+     */
     public Trainer findTrainerById(int trainerId) {
 
         for (Trainer trainer : trainers) {
@@ -39,6 +51,10 @@ public class TrainerRepository {
         return null;
     }
 
+    /**
+     * Finds a trainer by their ID, replaces their details and saves the updated
+     * information.
+     */
     public void updateTrainer(Trainer updatedTrainer) {
 
         for (int i = 0; i < trainers.size(); i++) {
@@ -51,6 +67,7 @@ public class TrainerRepository {
         }
     }
 
+    // Removes a trainer using their ID and saves the updated list.
     public void deleteTrainer(int trainerId) {
 
         for (int i = 0; i < trainers.size(); i++) {
@@ -63,6 +80,11 @@ public class TrainerRepository {
         }
     }
 
+    /**
+     * Writes all trainers to the text file.
+     * Each trainer is stored on a separate line, with their details separated by
+     * the | character.
+     */
     private void saveTrainers() {
 
         File file = new File(filePath);
@@ -94,6 +116,10 @@ public class TrainerRepository {
         }
     }
 
+    /**
+     * Reads saved trainers from the text file and adds them to the application
+     * list. Invalid records are skipped.
+     */
     private void loadTrainers() {
 
         File file = new File(filePath);

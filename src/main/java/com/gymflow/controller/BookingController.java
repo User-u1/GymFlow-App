@@ -20,6 +20,10 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import java.io.IOException;
 
+/**
+ * Controls the bookings screen and handles user interactions.
+ * Connects the JavaFX interface with the booking service and repositories.
+ */
 public class BookingController {
 
     @FXML
@@ -55,11 +59,16 @@ public class BookingController {
     private BookingService bookingService;
     private ObservableList<Booking> bookingList;
 
+    /**
+     * Initialises the screen by setting up the service, table columns and data
+     * needed for the booking form.
+     */
     @FXML
     public void initialize() {
         bookingService = new BookingService();
         bookingList = FXCollections.observableArrayList();
 
+        // Connects each table column to the corresponding Booking property.
         colBookingId.setCellValueFactory(
                 new javafx.scene.control.cell.PropertyValueFactory<>("bookingId"));
 
@@ -69,6 +78,7 @@ public class BookingController {
         colClassId.setCellValueFactory(
                 new javafx.scene.control.cell.PropertyValueFactory<>("classId"));
 
+        // Formats the booking date before displaying it in the table.
         colBookingDate.setCellValueFactory(
                 cell -> new SimpleStringProperty(
                         DateUtil.formatDate(cell.getValue().getBookingDate())));
@@ -78,23 +88,30 @@ public class BookingController {
         loadBookings();
     }
 
+    // Loads the available members into the member selection box.
     private void loadMembers() {
         MemberRepository memberRepository = new MemberRepository();
         cmbMember.setItems(
                 FXCollections.observableArrayList(memberRepository.getAllMembers()));
     }
 
+    // Loads the available fitness classes into the class selection box.
     private void loadClasses() {
         FitnessClassRepository classRepository = new FitnessClassRepository();
         cmbClass.setItems(
                 FXCollections.observableArrayList(classRepository.getAllClasses()));
     }
 
+    // Retrieves all bookings and displays them in the table.
     private void loadBookings() {
         bookingList.setAll(bookingService.getAllBookings());
         bookingTable.setItems(bookingList);
     }
 
+    /**
+     * Creates a new booking using the values entered in the form.
+     * If no date is entered, the current date is used.
+     */
     @FXML
     private void handleAddBooking() {
         try {
@@ -128,6 +145,7 @@ public class BookingController {
         }
     }
 
+    // Cancels the booking selected in the table.
     @FXML
     private void handleDeleteBooking() {
         Booking selectedBooking = bookingTable.getSelectionModel().getSelectedItem();
@@ -149,11 +167,13 @@ public class BookingController {
         }
     }
 
+    // Clears the booking form when the clear button is pressed.
     @FXML
     private void handleClear() {
         clearFields();
     }
 
+    // Resets the input fields and removes the current table selection.
     private void clearFields() {
         txtBookingId.clear();
         txtBookingDate.clear();
@@ -162,6 +182,7 @@ public class BookingController {
         bookingTable.getSelectionModel().clearSelection();
     }
 
+    // Searches bookings by booking ID, member ID or class ID.
     @FXML
     private void handleSearch() {
         String searchText = txtSearch.getText().trim();
@@ -184,11 +205,14 @@ public class BookingController {
         bookingTable.setItems(filteredBookings);
     }
 
+    // Clears the search field and displays all bookings again.
     @FXML
     private void handleShowAll() {
         txtSearch.clear();
         loadBookings();
     }
+
+    // Navigation methods used to switch between the application screens.
 
     @FXML
     private void handleDashboard(ActionEvent event) throws IOException {
@@ -225,6 +249,7 @@ public class BookingController {
         NavigationUtil.navigate(event, "/fxml/reports.fxml");
     }
 
+    // Displays a message to the user using a JavaFX alert window.
     private void showAlert(Alert.AlertType type, String message) {
         Alert alert = new Alert(type);
         alert.setTitle("GymFlow");
